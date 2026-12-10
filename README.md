@@ -19,6 +19,17 @@ areas, published 2024 uncertainty, and referential flags. Extreme poverty has
 national coverage only. This is a subset of that report, not a claim to the latest
 INEI series. Earlier dataset releases remain available unchanged.
 
+## How the pieces fit
+
+| Part | What it does | Why it is separate |
+|---|---|---|
+| Dictionary | Defines each indicator, denominator and unit offline. | Understanding a measure does not require downloading its data. |
+| Dataset | Holds one topic/source-edition snapshot with definitions and provenance. | Different surveys and editions keep their own methods and coverage. |
+| Download | Retrieves an explicitly selected release and verifies its checksum. | Queries use a known snapshot; they do not silently update it. |
+| Query | Reads the local snapshot and exposes values, quality and exact coverage. | Missing or unavailable observations remain distinguishable from zero. |
+| Recipe | Rebuilds a snapshot from pinned source inputs. | Anyone can inspect how published values became observations. |
+| Export | Converts only measures with reviewed semantic mappings. | Similar labels do not establish equivalent statistical definitions. |
+
 ## Install
 
 Requires Python 3.11 or newer. Install the current library release from PyPI:

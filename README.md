@@ -11,12 +11,13 @@ local queries, reproducible source recipes, and a verified Data Commons export.
 Datasets stay separate from the package and are grouped by topic and source
 edition. The library is available on [PyPI](https://pypi.org/project/peru-indicators/).
 
-The [regional data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.2)
-contains 81 monetary poverty observations: Peru and 26 departmental/reporting
-areas for 2022–2024, from INEI’s 2015–2024 report. It preserves the source’s two
-Lima areas, published 2024 uncertainty, and referential flags. This is a subset
-of that report, not a claim to the latest INEI series. The earlier national-only
-release remains available unchanged.
+The [poverty data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.3)
+contains 84 observations for 2022–2024 from INEI’s 2015–2024 report: 81 total
+monetary-poverty observations for Peru and 26 departmental/reporting areas, plus
+three national extreme-poverty observations. It preserves the source’s two Lima
+areas, published 2024 uncertainty, and referential flags. Extreme poverty has
+national coverage only. This is a subset of that report, not a claim to the latest
+INEI series. Earlier dataset releases remain available unchanged.
 
 ## Install
 
@@ -71,7 +72,7 @@ available = pe.list_datasets()  # Fetches the small catalog, not the datasets
 
 path = pe.download_dataset(
     "inei-monetary-poverty-2015-2024",
-    release="2026.12.10.2",
+    release="2026.12.10.3",
     dest="data",
 )
 
@@ -82,7 +83,16 @@ result = dataset.get("poverty_rate", places=["pe"], years=[2022, 2023, 2024])
 print(result.rows())
 print(result.provenance)
 print(result.missing)
+
+extreme = dataset.get("extreme_poverty_rate", places=["pe"], years=[2022, 2023, 2024])
+print(extreme.rows())
 ```
+
+National extreme monetary poverty is 5.0%, 5.7% and 5.5% for 2022–2024 in this
+release. The source provides a 2024 95% confidence interval of 5.0–6.0% and CV of
+4.5%; earlier precision is unknown. These observations have their own source
+locator and `inei-published-extreme-poverty` series. Departmental extreme-poverty
+group intervals are not individual point estimates and are not included.
 
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected

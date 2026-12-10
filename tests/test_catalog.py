@@ -21,6 +21,39 @@ def test_extreme_poverty_search_distinguishes_the_food_basket_measure(query):
     assert definition["sources"][0]["document_url"].endswith("#page=74")
 
 
+@pytest.mark.parametrize("query", [
+    "agua por red pública", "AGUA RED PÚBLICA", "public water network",
+    "public standpipe", "ENAPRES 594", "public_water_network_population_rate",
+])
+def test_water_search_distinguishes_population_network_access(query):
+    assert [item["id"] for item in pe.search(query)] == ["public_water_network_population_rate"]
+
+
+def test_water_definition_preserves_denominator_modes_and_limitations():
+    definition = pe.describe("public_water_network_population_rate")
+    assert definition["unit"] == "percent"
+    assert definition["population"] == "persons"
+    assert definition["frequency"] == "annual"
+    assert "usual household residents" in definition["definition"]["en"]
+    assert "main water source" in definition["definition"]["en"]
+    assert "outside the dwelling but inside the building" in definition["definition"]["en"]
+    assert "public standpipe" in definition["definition"]["en"]
+    assert "residentes habituales" in definition["definition"]["es"]
+    assert "pilón o pileta" in definition["definition"]["es"]
+    assert "treated or untreated" in definition["notes"]["en"]
+    assert "not households or dwellings" in definition["notes"]["en"]
+    assert "does not imply safe drinking water" in definition["notes"]["en"]
+    assert "continuous availability" in definition["notes"]["en"]
+    assert "April 2025" in definition["notes"]["en"]
+    assert definition["sources"][0]["document_url"].endswith("#page=267")
+    assert not {"values", "years", "places"} & definition.keys()
+
+
+@pytest.mark.parametrize("query", ["agua potable", "safe drinking water", "continuous water", "household water"])
+def test_water_aliases_do_not_claim_a_different_measure(query):
+    assert pe.search(query) == []
+
+
 @pytest.mark.parametrize("query", ["", "   ", "employment", "poverty employment"])
 def test_search_requires_nonempty_matching_terms(query):
     assert pe.search(query) == []
@@ -82,3 +115,4 @@ def test_catalog_never_needs_a_network_connection(monkeypatch):
     assert pe.search("pobreza")
     assert pe.describe("poverty_rate")
     assert pe.describe("extreme_poverty_rate")
+    assert pe.describe("public_water_network_population_rate")

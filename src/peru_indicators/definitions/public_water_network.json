@@ -1,0 +1,30 @@
+[
+  {
+    "id": "public_water_network_population_rate",
+    "label": {
+      "es": "Población con acceso a agua por red pública",
+      "en": "Population with public water network access"
+    },
+    "definition": {
+      "es": "Porcentaje de residentes habituales de los hogares cuya principal fuente de agua es una red pública dentro de la vivienda, fuera de la vivienda pero dentro de la edificación, o un pilón o pileta de uso público.",
+      "en": "Percentage of usual household residents whose household's main water source is a public network inside the dwelling, outside the dwelling but inside the building, or a public standpipe."
+    },
+    "unit": "percent",
+    "population": "persons",
+    "frequency": "annual",
+    "aliases": ["agua por red pública", "cobertura de agua por red pública", "acceso a agua por red pública", "public water network", "public water supply", "public standpipe", "ENAPRES 594"],
+    "notes": {
+      "es": "Incluye agua tratada o no tratada. El denominador son las personas residentes habituales, no los hogares ni las viviendas. No implica que el agua sea potable, esté clorada o esté disponible continuamente. La definición procede de los resultados anuales ENAPRES 2024 publicados en abril de 2025; la tabla no está marcada como provisional. La precisión y cobertura corresponden a cada versión del conjunto de datos.",
+      "en": "Includes treated or untreated water. The denominator is usual resident persons, not households or dwellings. It does not imply safe drinking water, chlorination, or continuous availability. The definition comes from the annual ENAPRES 2024 results published in April 2025; the table is not marked provisional. Precision and coverage belong to each dataset version."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Encuesta Nacional de Programas Presupuestales: Resultados de los Programas Presupuestales, 2024",
+        "url": "https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-18/26_Resultados_Programas_Presupuestales_2024.pdf",
+        "document_url": "https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-18/26_Resultados_Programas_Presupuestales_2024.pdf#page=267",
+        "locator": "Indicator 594 methodology, printed/PDF page 267; table and notes, printed/PDF pages 51-52; annual publication, April 2025"
+      }
+    ]
+  }
+]

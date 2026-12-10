@@ -16,6 +16,12 @@ from peru_indicators.datasets import Dataset
 
 IMPORTER_REVISION = "6d320109242e1537d7736f444f0cea11ad195237"
 STATISTICAL_VARIABLE = "sdg/SI_POV_NAHC"
+_EXTREME_VARIABLE = (
+    "peru_indicators/Count_Person_BelowINEIExtremeMonetaryPovertyLine_AsAFractionOf_Count_Person"
+)
+_EXTREME_STATUS = "peru_indicators/BelowINEIExtremeMonetaryPovertyLine"
+_POVERTY_STATUS = "peru_indicators/ineiMonetaryPovertyStatus"
+_POVERTY_ENUM = "peru_indicators/INEIMonetaryPovertyStatusEnum"
 _AREA_VERSION = "inei-poverty-2015-2024-reporting-areas"
 _NINE_PROVINCES = {
     "1502": "Q1422596", "1503": "Q1422587", "1504": "Q1422611",
@@ -56,6 +62,38 @@ def _node(dcid: str, fields: dict[str, str]) -> str:
 def _literal(value: object) -> str:
     # JSON quoting prevents source text from introducing MCF statements.
     return json.dumps(str(value), ensure_ascii=False)
+
+
+def _extreme_schema(indicator: dict) -> str:
+    """Define the food-basket threshold without borrowing US/PPP poverty terms."""
+    description = indicator["definition"]["en"] + (
+        " Not an international PPP poverty line or a food-insecurity measure."
+    )
+    return "".join([
+        _node(_POVERTY_ENUM, {
+            "typeOf": "schema:Class", "subClassOf": "schema:Enumeration",
+            "name": _literal("INEI monetary poverty status"),
+        }),
+        _node(_EXTREME_STATUS, {
+            "typeOf": f"dcid:{_POVERTY_ENUM}",
+            "name": _literal("Below INEI extreme monetary poverty line"),
+            "description": _literal("Person in a household whose monthly per-capita expenditure "
+                                    "is below the cost of INEI's basic food basket."),
+        }),
+        _node(_POVERTY_STATUS, {
+            "typeOf": "schema:Property", "name": _literal("INEI monetary poverty status"),
+            "domainIncludes": "schema:Person", "rangeIncludes": f"dcid:{_POVERTY_ENUM}",
+        }),
+        _node(_EXTREME_VARIABLE, {
+            "typeOf": "dcs:StatisticalVariable",
+            "name": _literal("INEI extreme monetary poverty rate (percent of persons)"),
+            "description": _literal(description), "populationType": "schema:Person",
+            "measuredProperty": "dcs:count", "statType": "dcs:measuredValue",
+            "measurementDenominator": "dcid:Count_Person",
+            "constraintProperties": f"dcid:{_POVERTY_STATUS}",
+            _POVERTY_STATUS: f"dcid:{_EXTREME_STATUS}",
+        }),
+    ])
 
 
 def _place(place: dict) -> str:
@@ -132,26 +170,32 @@ def export_datacommons(
     Data Commons charts do not automatically display those fields. Null rows
     are omitted from numeric CSVs, never converted to zero. No network calls.
 
-    Supports only the reviewed 2015–2024 INEI poverty definition/geographies,
-    with data years 2022–2024. Refuses an existing destination. Returns the new
+    Supports reviewed total poverty and national-only extreme poverty, with
+    data years 2022–2024. Refuses an existing destination. Returns the new
     directory, for the pinned official JSON-LD preprocessor, not legacy SQLite.
     """
     if not isinstance(dataset, Dataset):
         raise TypeError("dataset must be loaded with load_dataset().")
     _require(referential in ("exclude", "include"), "Choose referential='exclude' or 'include'.")
     _require(isinstance(series, str) and bool(series.strip()), "Choose one explicit series ID.")
-    _require(dataset.id == "inei-monetary-poverty-2015-2024" and indicator_id == "poverty_rate",
+    _require(dataset.id == "inei-monetary-poverty-2015-2024"
+             and indicator_id in ("poverty_rate", "extreme_poverty_rate"),
              "Only the reviewed INEI 2015–2024 poverty dataset/indicator is supported.")
     _require(isinstance(dataset.sha256, str) and re.fullmatch(r"[0-9a-f]{64}", dataset.sha256) is not None,
              "Dataset must have a valid original byte checksum.")
     result = dataset.get(indicator_id, series=series)
     provenance = result.provenance
     indicator = provenance["indicators"][0]
-    expected = describe("poverty_rate")
+    expected = describe(indicator_id)
     _require(all(indicator.get(k) == expected[k] for k in ("definition", "unit", "population", "frequency")),
              "Indicator semantics differ from the reviewed INEI monetary-poverty definition.")
     rows = result.rows()
     _require(all(2022 <= row["year"] <= 2024 for row in rows), "Only reviewed years 2022–2024 are supported.")
+    extreme = indicator_id == "extreme_poverty_rate"
+    if extreme:
+        _require(all(place["id"] == "pe" for place in provenance["places"]),
+                 "Only national extreme-poverty observations have a reviewed mapping.")
+    variable = _EXTREME_VARIABLE if extreme else STATISTICAL_VARIABLE
     mapping = {place["id"]: _place(place) for place in provenance["places"]}
     _require(len(set(mapping.values())) == len(mapping), "Different places map to the same Data Commons entity.")
     method_id = _id("method", provenance["series"][0])
@@ -187,7 +231,7 @@ def export_datacommons(
     })
     quality = {
         "export_format": "datacommons-preprocessor-jsonld-v1", "importer_revision": IMPORTER_REVISION,
-        "statistical_variable": STATISTICAL_VARIABLE, "unit": "Percent", "method_id": method_id,
+        "statistical_variable": variable, "unit": "Percent", "method_id": method_id,
         "referential_policy": referential, "provenance": provenance,
         "place_mapping": mapping, "source_provenance_mapping": prov_ids,
         "counts": {"selected": len(rows), "exported": len(exported), "omitted": len(omissions),
@@ -197,6 +241,13 @@ def export_datacommons(
                   "is unknown; observed does not establish adequate precision. Preserve this file.",
     }
     metadata = _metadata(provenance, mapping, method_id, sources, prov_ids)
+    if extreme:
+        schema = _extreme_schema(indicator)
+        metadata += schema
+        quality["custom_statistical_variable"] = {
+            "dcid": variable, "indicator_definition": indicator, "schema_mcf": schema,
+            "notice": "Project-defined mapping; not an existing or approved base Data Commons variable.",
+        }
     target = Path(dest)
     target.mkdir(parents=True, exist_ok=False)
     written = []
@@ -208,7 +259,7 @@ def export_datacommons(
                 writer = csv.writer(stream)
                 writer.writerow(("entity", "variable", "date", "value", "unit", "measurementMethod"))
                 for row in observations:
-                    writer.writerow((f"dcid:{mapping[row['place_id']]}", f"dcid:{STATISTICAL_VARIABLE}",
+                    writer.writerow((f"dcid:{mapping[row['place_id']]}", f"dcid:{variable}",
                                      row["year"], row["value"], "dcid:Percent", f"dcid:{method_id}"))
         for filename, content in (("metadata.mcf", metadata), ("config.json", _json(config) + "\n"),
                                   ("quality.json", _json(quality) + "\n")):

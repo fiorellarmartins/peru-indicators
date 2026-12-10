@@ -4,10 +4,9 @@ The first exporter supports the reviewed INEI 2015–2024 monetary-poverty datas
 with observations for 2022–2024. It writes local files; it does not publish data,
 contact Data Commons, or start a website.
 
-Only `poverty_rate` has a reviewed statistical-variable mapping. A dataset may
-also contain `extreme_poverty_rate`, but exporting that indicator is rejected;
-the national food-basket threshold must not be mapped to total poverty or an
-international-dollar extreme-poverty threshold.
+`poverty_rate` supports the reviewed national and departmental/reporting areas.
+`extreme_poverty_rate` supports national observations only and defines a separate
+project-specific variable for INEI's food-basket expenditure threshold.
 
 ```python
 from peru_indicators import load_dataset
@@ -20,6 +19,14 @@ export_dir = export_datacommons(
     indicator_id="poverty_rate",
     series="inei-published",
     referential="exclude",  # Explicit choice; see below
+)
+
+extreme_dir = export_datacommons(
+    dataset,
+    "dc-input/inei_extreme_poverty",
+    indicator_id="extreme_poverty_rate",
+    series="inei-published-extreme-poverty",
+    referential="exclude",
 )
 ```
 
@@ -47,20 +54,39 @@ file patterns. **Keep this file with the export:** default Data Commons interfac
 do not automatically display these quality fields. An `observed` status does not
 establish adequate precision, and missing precision is unknown.
 
-The statistical variable is
+For total poverty, the statistical variable is
 [`sdg/SI_POV_NAHC`](https://datacommons.org/browser/sdg/SI_POV_NAHC), the national
 poverty-line proportion. It is a broad national-line concept; INEI's
 expenditure-based ENAHO method remains explicit in provenance and method metadata.
 An export is not approval to treat differing national definitions as equivalent
 or confirmation that Data Commons will accept a contribution.
 
-The bounded geographic crosswalk maps Peru and reviewed department reporting
+For extreme poverty, the exporter defines
+`peru_indicators/Count_Person_BelowINEIExtremeMonetaryPovertyLine_AsAFractionOf_Count_Person`.
+It measures persons in households with monthly per-capita expenditure below
+INEI's basic food-basket cost, as a percentage of persons. The MCF defines the
+StatisticalVariable, an INEI poverty-status property, its enumeration and the
+food-basket threshold value. It uses `Person`, `count`, `measuredValue`, and a
+`Count_Person` denominator; observation values still use `Percent`, not fractions.
+The definition and exact custom MCF are retained in `quality.json`.
+
+This project-defined variable has not been accepted into the base Data Commons
+graph. It does not reuse total poverty, international PPP poverty lines,
+food-insecurity measures, or the US Census-specific `povertyStatus` property.
+Published and calculated series keep distinct measurement methods and provenance;
+the mapping does not make them interchangeable.
+
+The total-poverty geographic crosswalk maps Peru and reviewed department reporting
 areas to existing graph IDs. Lima Metropolitana maps to Lima Province
 `wikidataId/Q579240` (43 districts, excluding Callao). It does not infer membership
 from the graph's incomplete district list. Lima's other nine provinces have a
 separate project-defined entity with explicit province membership; neither area
 maps to the complete Lima Department. Unknown place IDs, changed place versions,
 different indicator definitions and unreviewed years fail explicitly.
+Extreme-poverty exports reject regional observations until their mapping and
+source coverage have been reviewed separately. Each indicator is checked against
+its own dictionary definition; total and extreme poverty are never combined in
+one export.
 
 ## Importer compatibility and validation
 
@@ -88,8 +114,17 @@ checks this file-format integration; it does not validate the statistical method
 prove boundary equivalence, import into the hosted Data Commons graph, or test a
 Custom Data Commons website.
 
+The pinned preprocessor was exercised offline on all three published national
+extreme-poverty observations and the existing 81-row/78-row total-poverty exports
+(include/exclude referential estimates). Validation checks the custom definition
+nodes as well as the observation values, IDs, units, methods and provenance.
+
 Relevant upstream specifications:
 
 - [Current input configuration](https://github.com/datacommonsorg/import/blob/6d320109242e1537d7736f444f0cea11ad195237/simple/stats/config/config.md)
 - [Observation properties](https://github.com/datacommonsorg/import/blob/6d320109242e1537d7736f444f0cea11ad195237/simple/stats/constants.py)
 - [Percent unit](https://datacommons.org/browser/Percent)
+- [Defining statistical variables](https://docs.datacommons.org/custom_dc/custom_data.html#step-1-define-statistical-variables-in-mcf)
+- [Custom properties and enumerations](https://docs.datacommons.org/custom_dc/custom_entities.html#step-1a-define-properties-of-the-entity-type-if-needed)
+- [Existing proportion structure](https://datacommons.org/browser/Count_Person_18OrMoreYears_FoodInsecurity_AsAFractionOf_Count_Person_18OrMoreYears)
+- [US Census poverty-status range](https://datacommons.org/browser/povertyStatus)

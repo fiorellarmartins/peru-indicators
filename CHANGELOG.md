@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-10
+
+- Add offline `Dataset.coverage()` to inspect exact places and years for one
+  indicator and series. Numeric observations and explicit missing/suppressed
+  records are reported separately; absent combinations are not inferred.
+- Export the reviewed national `extreme_poverty_rate` series with a
+  project-specific Data Commons variable and INEI food-basket constraint.
+  Keep total poverty's existing mapping separate and preserve quality metadata.
+- Include the custom schema in the export and validate it with the pinned
+  official preprocessor. This supports local imports and does not imply
+  acceptance into the central Data Commons graph.
+
+The APIs remain offline after explicit downloading, with no runtime dependencies.
+Existing dataset releases and reproducible recipe inputs remain unchanged.
+
 ## 0.2.0 — 2026-12-10
 
 - Add `extreme_poverty_rate` to the offline bilingual dictionary, using INEI's

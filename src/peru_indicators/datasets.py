@@ -191,6 +191,16 @@ class Dataset:
         return self._sha256
 
     @property
+    def metadata(self) -> dict:
+        """Return all root metadata, excluding the five record collections.
+
+        Includes identity, schema version, notes and any producer-supplied
+        edition or generation information. Nested values are independent copies.
+        """
+        collections = {"indicators", "places", "sources", "series", "observations"}
+        return deepcopy({key: value for key, value in self._document.items() if key not in collections})
+
+    @property
     def indicators(self) -> list[dict]:
         return deepcopy(self._document["indicators"])
 
@@ -241,11 +251,13 @@ class Dataset:
         missing = [{"place_id": p, "year": y} for p in sorted(place_ids) for y in sorted(year_ids) if (p, y) not in present]
         source_ids = {source for s in selected_series for source in s["source_ids"]}
         provenance = {"dataset_id": self.id, "release": self.release, "sha256": self.sha256,
+                      "metadata": self.metadata,
                       "indicators": indicators, "series": selected_series,
                       "sources": [s for s in self._document["sources"] if s["id"] in source_ids],
                       "places": [p for p in self._document["places"] if p["id"] in place_ids]}
-        if "notes" in self._document:
-            provenance["notes"] = self._document["notes"]
+        for key in ("notes", "source_edition", "status", "generation"):
+            if key in self._document:
+                provenance[key] = self._document[key]
         return ObservationResult(rows, self.release, provenance, missing)
 
 
@@ -259,6 +271,11 @@ def load_dataset(path: str | Path) -> Dataset:
     def reject_constant(value: str) -> None:
         raise ValueError(f"Non-finite JSON constant: {value}.")
 
+    def finite_float(value: str) -> float:
+        number = float(value)
+        _require(math.isfinite(number), "Non-finite JSON number.")
+        return number
+
     def unique_object(pairs: list[tuple[str, object]]) -> dict:
         result = {}
         for key, value in pairs:
@@ -267,5 +284,6 @@ def load_dataset(path: str | Path) -> Dataset:
             result[key] = value
         return result
 
-    document = json.loads(payload, parse_constant=reject_constant, object_pairs_hook=unique_object)
+    document = json.loads(payload, parse_constant=reject_constant, parse_float=finite_float,
+                          object_pairs_hook=unique_object)
     return Dataset(document, hashlib.sha256(payload).hexdigest())

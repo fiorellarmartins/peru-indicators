@@ -18,9 +18,21 @@ Lima areas, published 2024 uncertainty, and referential flags. This is a subset
 of that report, not a claim to the latest INEI series. The earlier national-only
 release remains available unchanged.
 
-## Install from source
+## Install
 
-Requires Python 3.11 or newer. From a checkout of this repository:
+Requires Python 3.11 or newer. The first library version is distributed through
+[GitHub releases](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.1.0):
+
+```bash
+python -m pip install https://github.com/fiorellarmartins/peru-indicators/releases/download/v0.1.0/peru_indicators-0.1.0-py3-none-any.whl
+```
+
+The wheel contains the dictionary and library, with zero runtime dependencies.
+Download a selected dataset separately as shown below.
+
+### Install from source
+
+From a checkout of this repository:
 
 ```bash
 python -m pip install .

@@ -7,13 +7,19 @@
     "printed_page": 219,
     "kind": "country",
     "iso_alpha2": "PE",
-    "definition": "National reporting area identified as Nacional in Cuadro III.1."
+    "definition": {
+      "es": "Ámbito nacional, identificado como Nacional en el Cuadro III.1.",
+      "en": "National reporting area identified as Nacional in Cuadro III.1."
+    }
   },
   {
     "source_row_label": "Amazonas",
     "ubigeo_department": "01",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "01",
@@ -25,7 +31,10 @@
     "source_row_label": "Áncash",
     "ubigeo_department": "02",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "02",
@@ -37,7 +46,10 @@
     "source_row_label": "Apurímac",
     "ubigeo_department": "03",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "03",
@@ -49,7 +61,10 @@
     "source_row_label": "Arequipa",
     "ubigeo_department": "04",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "04",
@@ -61,7 +76,10 @@
     "source_row_label": "Ayacucho",
     "ubigeo_department": "05",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "05",
@@ -73,7 +91,10 @@
     "source_row_label": "Cajamarca",
     "ubigeo_department": "06",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "06",
@@ -85,7 +106,10 @@
     "source_row_label": "Cusco",
     "ubigeo_department": "08",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "08",
@@ -97,7 +121,10 @@
     "source_row_label": "Huancavelica",
     "ubigeo_department": "09",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "09",
@@ -109,7 +136,10 @@
     "source_row_label": "Huánuco",
     "ubigeo_department": "10",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "10",
@@ -121,7 +151,10 @@
     "source_row_label": "Ica",
     "ubigeo_department": "11",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "11",
@@ -133,7 +166,10 @@
     "source_row_label": "Junín",
     "ubigeo_department": "12",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "12",
@@ -145,7 +181,10 @@
     "source_row_label": "La Libertad",
     "ubigeo_department": "13",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "13",
@@ -157,7 +196,10 @@
     "source_row_label": "Lambayeque",
     "ubigeo_department": "14",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "14",
@@ -169,7 +211,10 @@
     "source_row_label": "Lima Metropolitana 1/",
     "ubigeo_department": null,
     "kind": "reporting_area",
-    "definition": "The 43 districts of Lima province; excludes Callao. Cuadro III.1 footnote 1.",
+    "definition": {
+      "es": "Los 43 distritos de la provincia de Lima; excluye al Callao. Nota 1 del Cuadro III.1.",
+      "en": "The 43 districts of Lima province; excludes Callao. Cuadro III.1 footnote 1."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1964/libro.pdf#page=405",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "equivalent_ubigeo_province": "1501",
@@ -182,7 +227,10 @@
     "source_row_label": "Prov. Const. del Callao",
     "ubigeo_department": "07",
     "kind": "constitutional_province",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "07",
@@ -194,7 +242,10 @@
     "source_row_label": "Lima 2/",
     "ubigeo_department": null,
     "kind": "reporting_area",
-    "definition": "Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón and Yauyos provinces; excludes Lima province and Callao. Cuadro III.1 footnote 2.",
+    "definition": {
+      "es": "Provincias de Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón y Yauyos; excluye a la provincia de Lima y al Callao. Nota 2 del Cuadro III.1.",
+      "en": "Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón and Yauyos provinces; excludes Lima province and Callao. Cuadro III.1 footnote 2."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1964/libro.pdf",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "component_provinces": [
@@ -253,7 +304,10 @@
     "source_row_label": "Loreto",
     "ubigeo_department": "16",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "16",
@@ -265,7 +319,10 @@
     "source_row_label": "Madre de Dios",
     "ubigeo_department": "17",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "17",
@@ -277,7 +334,10 @@
     "source_row_label": "Moquegua",
     "ubigeo_department": "18",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "18",
@@ -289,7 +349,10 @@
     "source_row_label": "Pasco",
     "ubigeo_department": "19",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "19",
@@ -301,7 +364,10 @@
     "source_row_label": "Piura",
     "ubigeo_department": "20",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "20",
@@ -313,7 +379,10 @@
     "source_row_label": "Puno",
     "ubigeo_department": "21",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "21",
@@ -325,7 +394,10 @@
     "source_row_label": "San Martín",
     "ubigeo_department": "22",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "22",
@@ -337,7 +409,10 @@
     "source_row_label": "Tacna",
     "ubigeo_department": "23",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "23",
@@ -349,7 +424,10 @@
     "source_row_label": "Tumbes",
     "ubigeo_department": "24",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "24",
@@ -361,7 +439,10 @@
     "source_row_label": "Ucayali",
     "ubigeo_department": "25",
     "kind": "department",
-    "definition": "Full administrative area named by the source table.",
+    "definition": {
+      "es": "Ámbito administrativo completo identificado por la tabla de la fuente.",
+      "en": "Full administrative area named by the source table."
+    },
     "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
     "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
     "id": "25",

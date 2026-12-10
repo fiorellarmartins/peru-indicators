@@ -1,0 +1,372 @@
+[
+  {
+    "id": "pe",
+    "label": "Perú",
+    "source_row_label": "Nacional",
+    "pdf_page": 221,
+    "printed_page": 219,
+    "kind": "country",
+    "iso_alpha2": "PE",
+    "definition": "National reporting area identified as Nacional in Cuadro III.1."
+  },
+  {
+    "source_row_label": "Amazonas",
+    "ubigeo_department": "01",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "01",
+    "label": "Amazonas",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Áncash",
+    "ubigeo_department": "02",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "02",
+    "label": "Áncash",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Apurímac",
+    "ubigeo_department": "03",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "03",
+    "label": "Apurímac",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Arequipa",
+    "ubigeo_department": "04",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "04",
+    "label": "Arequipa",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Ayacucho",
+    "ubigeo_department": "05",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "05",
+    "label": "Ayacucho",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Cajamarca",
+    "ubigeo_department": "06",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "06",
+    "label": "Cajamarca",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Cusco",
+    "ubigeo_department": "08",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "08",
+    "label": "Cusco",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Huancavelica",
+    "ubigeo_department": "09",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "09",
+    "label": "Huancavelica",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Huánuco",
+    "ubigeo_department": "10",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "10",
+    "label": "Huánuco",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Ica",
+    "ubigeo_department": "11",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "11",
+    "label": "Ica",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Junín",
+    "ubigeo_department": "12",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "12",
+    "label": "Junín",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "La Libertad",
+    "ubigeo_department": "13",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "13",
+    "label": "La Libertad",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Lambayeque",
+    "ubigeo_department": "14",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "14",
+    "label": "Lambayeque",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Lima Metropolitana 1/",
+    "ubigeo_department": null,
+    "kind": "reporting_area",
+    "definition": "The 43 districts of Lima province; excludes Callao. Cuadro III.1 footnote 1.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1964/libro.pdf#page=405",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "equivalent_ubigeo_province": "1501",
+    "id": "inei:lima-metropolitana",
+    "label": "Lima Metropolitana",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Prov. Const. del Callao",
+    "ubigeo_department": "07",
+    "kind": "constitutional_province",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "07",
+    "label": "Prov. Const. del Callao",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Lima 2/",
+    "ubigeo_department": null,
+    "kind": "reporting_area",
+    "definition": "Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón and Yauyos provinces; excludes Lima province and Callao. Cuadro III.1 footnote 2.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1964/libro.pdf",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "component_provinces": [
+      {
+        "ubigeo": "1502",
+        "label": "Barranca",
+        "source_pdf_page": 417
+      },
+      {
+        "ubigeo": "1503",
+        "label": "Cajatambo",
+        "source_pdf_page": 417
+      },
+      {
+        "ubigeo": "1504",
+        "label": "Canta",
+        "source_pdf_page": 418
+      },
+      {
+        "ubigeo": "1505",
+        "label": "Cañete",
+        "source_pdf_page": 419
+      },
+      {
+        "ubigeo": "1506",
+        "label": "Huaral",
+        "source_pdf_page": 421
+      },
+      {
+        "ubigeo": "1507",
+        "label": "Huarochirí",
+        "source_pdf_page": 422
+      },
+      {
+        "ubigeo": "1508",
+        "label": "Huaura",
+        "source_pdf_page": 425
+      },
+      {
+        "ubigeo": "1509",
+        "label": "Oyón",
+        "source_pdf_page": 427
+      },
+      {
+        "ubigeo": "1510",
+        "label": "Yauyos",
+        "source_pdf_page": 427
+      }
+    ],
+    "id": "inei:lima-provincias",
+    "label": "Lima (nueve provincias)",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Loreto",
+    "ubigeo_department": "16",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "16",
+    "label": "Loreto",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Madre de Dios",
+    "ubigeo_department": "17",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "17",
+    "label": "Madre de Dios",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Moquegua",
+    "ubigeo_department": "18",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "18",
+    "label": "Moquegua",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Pasco",
+    "ubigeo_department": "19",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "19",
+    "label": "Pasco",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Piura",
+    "ubigeo_department": "20",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "20",
+    "label": "Piura",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Puno",
+    "ubigeo_department": "21",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "21",
+    "label": "Puno",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "San Martín",
+    "ubigeo_department": "22",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "22",
+    "label": "San Martín",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Tacna",
+    "ubigeo_department": "23",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "23",
+    "label": "Tacna",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Tumbes",
+    "ubigeo_department": "24",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "24",
+    "label": "Tumbes",
+    "pdf_page": 222,
+    "printed_page": 220
+  },
+  {
+    "source_row_label": "Ucayali",
+    "ubigeo_department": "25",
+    "kind": "department",
+    "definition": "Full administrative area named by the source table.",
+    "mapping_source_url": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/DELITOS/DICCIONARIO/2017/Diccionario_Datos_Capitulo_100.pdf#page=1",
+    "source_boundary_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=222",
+    "id": "25",
+    "label": "Ucayali",
+    "pdf_page": 222,
+    "printed_page": 220
+  }
+]

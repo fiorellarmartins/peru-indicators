@@ -23,13 +23,13 @@ release remains available unchanged.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.1.0
+python -m pip install peru-indicators==0.2.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.1.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.2.0).
 
 ### Install from source
 
@@ -55,6 +55,12 @@ print(definition["sources"])
 Both functions return ordinary Python dictionaries (`search` returns a list).
 They work offline and include no observation values. `describe` expects an exact
 indicator ID; use `search` to find it. Empty or unmatched searches return `[]`.
+
+The dictionary distinguishes `poverty_rate` (food and nonfood basic needs) from
+`extreme_poverty_rate` (the basic food basket only). Both use INEI's national,
+expenditure-based definitions; neither is an international-dollar poverty line.
+A definition in the dictionary does not imply that every dataset release has
+observations for it. Inspect the selected dataset's `indicators` and `series`.
 
 ## Select, download, then query
 
@@ -87,6 +93,10 @@ copies; see [metadata and provenance](https://github.com/fiorellarmartins/peru-i
 IDs, place IDs, years, source edition, and download size. It does not select a
 dataset for you. `download_dataset()` requires an exact release and returns its
 local `Path`; there is no automatic “latest” upgrade.
+
+Catalog coverage lists describe the dataset as a whole. Different indicators
+can cover different places or years. Queries select coverage for one indicator
+and series, and explicitly requested places without coverage raise an error.
 
 Only listing and downloading require a connection. Downloading checks the
 catalog, retrieves the selected file, and verifies its size, SHA-256, format,
@@ -132,6 +142,11 @@ explicit local copy of the checksum-pinned INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 
+The [extended poverty recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/EXTREME_POVERTY.md)
+preserves those 81 observations and adds national extreme monetary poverty for
+2022–2024 from the same report. Its separate output records both recipes' input
+hashes and preserves the different geographic coverage of the two indicators.
+
 The [ENAHO diagnostic](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/ENAHO.md) independently recomputes the national
 2024 point rate from a separately downloaded Sumaria archive and compares its
 rounded value with this published series. It produces a validation report, not
@@ -158,6 +173,10 @@ export; standard Data Commons views do not automatically display their flags or
 confidence intervals. Missing values never become zero. This format has been
 round-trip checked with the official preprocessor; it does not publish to the
 central Data Commons graph or establish a partnership.
+
+The reviewed export currently supports `poverty_rate` only. Extreme monetary
+poverty requires a separately reviewed statistical-variable mapping and is
+rejected by this exporter.
 
 ## Development
 

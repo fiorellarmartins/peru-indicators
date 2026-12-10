@@ -8,8 +8,21 @@ from importlib.resources import files
 
 
 def _definitions() -> list[dict]:
-    resource = files("peru_indicators").joinpath("definitions", "indicators.json")
-    return json.loads(resource.read_text(encoding="utf-8"))
+    directory = files("peru_indicators").joinpath("definitions")
+    definitions, ids = [], set()
+    for resource in sorted(directory.iterdir(), key=lambda item: item.name):
+        if not resource.is_file() or not resource.name.endswith(".json"):
+            continue
+        records = json.loads(resource.read_text(encoding="utf-8"))
+        if not isinstance(records, list):
+            raise ValueError(f"Definition resource {resource.name} must contain a list.")
+        for indicator in records:
+            indicator_id = indicator["id"]
+            if indicator_id in ids:
+                raise ValueError(f"Duplicate indicator ID: {indicator_id!r}.")
+            ids.add(indicator_id)
+            definitions.append(indicator)
+    return definitions
 
 
 def _normalize(text: str) -> str:

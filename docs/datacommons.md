@@ -4,6 +4,11 @@ The first exporter supports the reviewed INEI 2015–2024 monetary-poverty datas
 with observations for 2022–2024. It writes local files; it does not publish data,
 contact Data Commons, or start a website.
 
+Only `poverty_rate` has a reviewed statistical-variable mapping. A dataset may
+also contain `extreme_poverty_rate`, but exporting that indicator is rejected;
+the national food-basket threshold must not be mapped to total poverty or an
+international-dollar extreme-poverty threshold.
+
 ```python
 from peru_indicators import load_dataset
 from peru_indicators.exports import export_datacommons

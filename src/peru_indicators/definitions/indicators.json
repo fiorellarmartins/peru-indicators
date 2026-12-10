@@ -1,0 +1,30 @@
+[
+  {
+    "id": "poverty_rate",
+    "label": {
+      "es": "Incidencia de la pobreza monetaria",
+      "en": "Monetary poverty rate"
+    },
+    "definition": {
+      "es": "Porcentaje de personas que viven en hogares cuyo gasto per cápita es inferior a la línea de pobreza monetaria del INEI, que cubre una canasta básica de alimentos y otros bienes y servicios.",
+      "en": "Percentage of people in households with per-capita expenditure below INEI's monetary poverty line, which covers a basic basket of food and other goods and services."
+    },
+    "unit": "percent",
+    "population": "persons",
+    "frequency": "annual",
+    "aliases": ["pobreza", "pobreza monetaria", "monetary poverty", "poverty incidence"],
+    "notes": {
+      "es": "Incluye pobreza extrema y no extrema. No es una medida de pobreza con una línea internacional. La metodología, precisión y cobertura corresponden a cada versión del conjunto de datos.",
+      "en": "Includes extreme and non-extreme poverty. This is not an international poverty-line measure. Methodology, precision, and coverage belong to each dataset version."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Perú: Evolución de la Pobreza Monetaria, 2015-2024",
+        "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/6763186-peru-evolucion-de-la-pobreza-monetaria-2015-2024",
+        "document_url": "https://cdn.www.gob.pe/uploads/document/file/8037677/6749463-evolucion-de-la-pobreza-monetaria-2015-2024.pdf?v=1748034232#page=65",
+        "locator": "Section 4.1, printed page 63 (PDF page 65)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "peru-indicators"
+version = "0.1.0.dev0"
+description = "Comparable Peruvian indicators with traceable sources."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/fiorellarmartins/peru-indicators"
+Issues = "https://github.com/fiorellarmartins/peru-indicators/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/peru_indicators"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

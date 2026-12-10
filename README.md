@@ -142,6 +142,11 @@ explicit local copy of the checksum-pinned INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 
+The [extended poverty recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/EXTREME_POVERTY.md)
+preserves those 81 observations and adds national extreme monetary poverty for
+2022–2024 from the same report. Its separate output records both recipes' input
+hashes and preserves the different geographic coverage of the two indicators.
+
 The [ENAHO diagnostic](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/ENAHO.md) independently recomputes the national
 2024 point rate from a separately downloaded Sumaria archive and compares its
 rounded value with this published series. It produces a validation report, not

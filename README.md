@@ -113,6 +113,11 @@ explicit local copy of the checksum-pinned INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 
+The [ENAHO diagnostic](recipes/ENAHO.md) independently recomputes the national
+2024 point rate from a separately downloaded Sumaria archive and compares its
+rounded value with this published series. It produces a validation report, not
+a calculated series, and does not estimate survey uncertainty.
+
 ## Development
 
 ```bash

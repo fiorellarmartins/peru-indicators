@@ -90,3 +90,7 @@ No confidence interval or coefficient of variation is estimated or copied from t
 published table. The report does not estimate official population counts. Matching
 the rounded rate does not establish a full reproduction of INEI's poverty process,
 population totals, or survey-design uncertainty.
+
+The reviewed input reproduces the rounded rate, but its weighted population
+totals differ from the publication's headline counts. Those totals are not
+reported as official estimates by this diagnostic.

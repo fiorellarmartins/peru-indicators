@@ -173,3 +173,105 @@ def test_export_is_deterministic_and_mcf_text_is_quoted(tmp_path, document):
                                 series="published", referential="include")
     assert {p.name: p.read_bytes() for p in first.iterdir()} == {p.name: p.read_bytes() for p in second.iterdir()}
     assert '\nNode: dcid:Injected' not in (first / "metadata.mcf").read_text()
+
+
+EXTREME_VARIABLE = "peru_indicators/Count_Person_BelowINEIExtremeMonetaryPovertyLine_AsAFractionOf_Count_Person"
+
+
+@pytest.fixture
+def extreme_document(document):
+    document["indicators"] = [describe("extreme_poverty_rate")]
+    document["series"][0]["indicator_id"] = "extreme_poverty_rate"
+    for row in document["observations"]:
+        row["indicator_id"] = "extreme_poverty_rate"
+    return document
+
+
+def export_extreme(tmp_path, document, *, policy="include", name="export"):
+    return export_datacommons(load(tmp_path, document), tmp_path / name,
+                             indicator_id="extreme_poverty_rate", series="published",
+                             referential=policy)
+
+
+def test_mixed_dataset_exports_distinct_variables_and_provenance(tmp_path, extreme_document):
+    mixed = deepcopy(extreme_document)
+    mixed["indicators"].append(describe("poverty_rate"))
+    mixed["sources"].append({**mixed["sources"][0], "id": "total-source", "locator": "Other table"})
+    mixed["series"].append({**mixed["series"][0], "id": "total", "indicator_id": "poverty_rate",
+                            "source_ids": ["total-source"]})
+    mixed["observations"].extend({**row, "indicator_id": "poverty_rate", "series_id": "total",
+                                  "source_id": "total-source"} for row in list(mixed["observations"]))
+    extreme = export_extreme(tmp_path, mixed)
+    total = export_datacommons(load(tmp_path, mixed), tmp_path / "total", indicator_id="poverty_rate",
+                              series="total", referential="include")
+    eq = json.loads((extreme / "quality.json").read_text())
+    tq = json.loads((total / "quality.json").read_text())
+    assert eq["statistical_variable"] == EXTREME_VARIABLE
+    assert tq["statistical_variable"] == "sdg/SI_POV_NAHC"
+    assert {r["variable"] for r in csv_rows(extreme / "observations-1.csv")} == {f"dcid:{EXTREME_VARIABLE}"}
+    assert {r["variable"] for r in csv_rows(total / "observations-1.csv")} == {"dcid:sdg/SI_POV_NAHC"}
+    assert {r["indicator_id"] for r in eq["observations"]} == {"extreme_poverty_rate"}
+    assert {s["id"] for s in eq["provenance"]["sources"]} == {"synthetic"}
+    assert {s["id"] for s in tq["provenance"]["sources"]} == {"total-source"}
+    assert eq["method_id"] != tq["method_id"]
+    assert set(eq["source_provenance_mapping"].values()).isdisjoint(tq["source_provenance_mapping"].values())
+    definition = eq["custom_statistical_variable"]
+    assert definition["dcid"] == EXTREME_VARIABLE
+    assert definition["indicator_definition"] == describe("extreme_poverty_rate")
+    assert "custom_statistical_variable" not in tq
+    schema = definition["schema_mcf"]
+    assert schema.count("Node: ") == 4
+    assert "typeOf: schema:Class\nsubClassOf: schema:Enumeration" in schema
+    assert "populationType: schema:Person" in schema
+    assert "measuredProperty: dcs:count" in schema
+    assert "statType: dcs:measuredValue" in schema
+    assert "measurementDenominator: dcid:Count_Person" in schema
+    assert "constraintProperties: dcid:peru_indicators/ineiMonetaryPovertyStatus" in schema
+    assert "peru_indicators/ineiMonetaryPovertyStatus: dcid:peru_indicators/BelowINEIExtremeMonetaryPovertyLine" in schema
+    assert "basic food basket" in schema
+    assert "USC_PovertyStatusEnum" not in schema
+    assert (extreme / "metadata.mcf").read_text().endswith(schema)
+    assert EXTREME_VARIABLE not in (total / "metadata.mcf").read_text()
+
+
+@pytest.mark.parametrize("policy, values, omissions", [
+    ("include", ["0", "5"], {"suppressed": 1}),
+    ("exclude", ["0"], {"suppressed": 1, "referential_excluded": 1}),
+])
+def test_extreme_quality_policy_and_determinism(tmp_path, extreme_document, monkeypatch, policy, values, omissions):
+    monkeypatch.setattr(socket, "socket", lambda *a, **k: pytest.fail("network request"))
+    output = export_extreme(tmp_path, extreme_document, policy=policy)
+    rows = csv_rows(output / "observations-1.csv")
+    assert [r["value"] for r in rows] == values
+    assert {r["unit"] for r in rows} == {"dcid:Percent"}
+    assert {r["entity"] for r in rows} == {"dcid:country/PER"}
+    quality = json.loads((output / "quality.json").read_text())
+    assert quality["observations"] == extreme_document["observations"]
+    assert quality["counts"]["omitted_by_reason"] == omissions
+    assert quality["provenance"]["sha256"] == load(tmp_path, extreme_document).sha256
+    again = export_extreme(tmp_path, extreme_document, policy=policy, name="again")
+    assert {p.name: p.read_bytes() for p in output.iterdir()} == {p.name: p.read_bytes() for p in again.iterdir()}
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda d: d["indicators"][0]["definition"].update(en="Income poverty"), "semantics"),
+    (lambda d: d["indicators"][0]["definition"].update(en="International PPP poverty line"), "semantics"),
+    (lambda d: d["indicators"].__setitem__(0, {**describe("poverty_rate"), "id": "extreme_poverty_rate"}), "semantics"),
+    (lambda d: d["indicators"][0].update(population="households"), "semantics"),
+    (lambda d: d["observations"][0].update(year=2021), "years"),
+    (lambda d: d["places"][0].update(iso_alpha2="US"), "national"),
+    (lambda d: add_place(d, {"id": "07", "label": "Callao", "version": "inei-poverty-2015-2024-reporting-areas",
+                            "ubigeo_department": "07"}), "national extreme"),
+])
+def test_unreviewed_extreme_semantics_fail_before_output(tmp_path, extreme_document, change, message):
+    change(extreme_document)
+    with pytest.raises(ValueError, match=message):
+        export_extreme(tmp_path, extreme_document)
+    assert not (tmp_path / "export").exists()
+
+
+def test_extreme_without_numeric_values_fails_before_output(tmp_path, extreme_document):
+    extreme_document["observations"][0].update(value=None, status="missing", note="No estimate")
+    with pytest.raises(ValueError, match="No numeric"):
+        export_extreme(tmp_path, extreme_document, policy="exclude")
+    assert not (tmp_path / "export").exists()

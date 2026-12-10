@@ -6,10 +6,14 @@ Comparable Peruvian indicators with explicit definitions, reproducible methods,
 and traceable sources. Built on INEI data and
 [inei-microdatos](https://github.com/fiorellarmartins/inei-microdatos).
 
-**Early development.** Includes an offline indicator dictionary and a reader for
-separate local datasets. The dictionary contains a sourced definition of monetary
-poverty in Spanish and English. The package has not been published to PyPI;
-dataset downloads and published dataset releases are not available yet.
+**Early development.** An offline indicator dictionary, explicit dataset downloads,
+and local queries. Datasets stay separate from the package and are grouped by
+topic and source edition. The package has not been published to PyPI.
+
+The first [data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.1)
+contains only national monetary poverty observations for 2022–2024, from INEI's
+2015–2024 report. It does not contain departmental data or claim to be the latest
+INEI series.
 
 ## Install from source
 
@@ -36,12 +40,20 @@ Both functions return ordinary Python dictionaries (`search` returns a list).
 They work offline and include no observation values. `describe` expects an exact
 indicator ID; use `search` to find it. Empty or unmatched searches return `[]`.
 
-## Query a selected dataset
+## Select, download, then query
 
-Load a compatible dataset file that you obtained separately:
+List the available datasets and explicitly choose a version to download:
 
 ```python
-dataset = pe.load_dataset("poverty.json")
+available = pe.list_datasets()  # Fetches the small catalog, not the datasets
+
+path = pe.download_dataset(
+    "inei-monetary-poverty-2015-2024",
+    release="2026.12.10.1",
+    dest="data",
+)
+
+dataset = pe.load_dataset(path)
 print(dataset.release)
 
 result = dataset.get("poverty_rate", places=["pe"], years=[2022, 2023, 2024])
@@ -50,10 +62,30 @@ print(result.provenance)
 print(result.missing)
 ```
 
+`list_datasets()` returns metadata dictionaries, including available indicator
+IDs, place IDs, years, source edition, and download size. It does not select a
+dataset for you. `download_dataset()` requires an exact release and returns its
+local `Path`; there is no automatic “latest” upgrade.
+
+Only listing and downloading require a connection. Downloading checks the
+catalog, retrieves the selected file, and verifies its size, SHA-256, format,
+identity, and coverage before installing it. Repeating a download reuses an
+identical local file, although it still checks the online catalog. A conflicting
+local file is left untouched and reported as an error. Downloads use HTTPS and
+currently support JSON datasets up to 100 MiB.
+
+Already have a compatible file? Use `pe.load_dataset("poverty.json")` directly.
 Queries use the dataset's definition snapshots and never download data or
 contact its source URLs. Omit `places` or `years` to select all available values.
 Place IDs must match the selected dataset; `pe` identifies Peru in the initial
 national preview. IDs are strings, so geographic codes retain leading zeroes.
+
+The metadata catalog lives in [`datasets/index.json`](datasets/index.json),
+outside the Python package. The observation files live in GitHub release assets.
+New data releases can be added without republishing the library. Both download
+functions accept `catalog_url=` for an alternative compatible HTTPS catalog.
+Published assets and catalog entries for an existing release must remain
+unchanged; corrections receive a new release ID.
 
 When several series exist for an indicator, select one with
 `series="series-id"`. Published and calculated results are never mixed

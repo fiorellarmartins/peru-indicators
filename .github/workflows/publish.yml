@@ -1,0 +1,95 @@
+name: Publish library to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable GitHub release tag (for example, v0.1.0)
+        required: true
+        type: string
+      publish:
+        description: Publish the validated existing distributions to PyPI
+        required: true
+        default: false
+        type: boolean
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: pypi-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Create validation environment
+        run: |
+          uv venv --python 3.12
+          uv pip install twine
+      - name: Select and verify published release
+        id: release
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(.venv/bin/python scripts/validate_release.py --tag "$RELEASE_TAG" --version-only)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json tagName,isDraft,isPrerelease > "$RUNNER_TEMP/release-info.json"
+          .venv/bin/python scripts/validate_release.py --tag "$RELEASE_TAG" \
+            --release-info "$RUNNER_TEMP/release-info.json"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir "$RUNNER_TEMP/release-dist" \
+            --pattern "peru_indicators-$VERSION-py3-none-any.whl" \
+            --pattern "peru_indicators-$VERSION.tar.gz" --pattern SHA256SUMS.txt
+          .venv/bin/python scripts/validate_release.py --tag "$RELEASE_TAG" \
+            --directory "$RUNNER_TEMP/release-dist"
+      - name: Check distribution metadata and installed runtime version
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          .venv/bin/python -m twine check --strict \
+            "$RUNNER_TEMP/release-dist/peru_indicators-$RELEASE_VERSION-py3-none-any.whl" \
+            "$RUNNER_TEMP/release-dist/peru_indicators-$RELEASE_VERSION.tar.gz"
+          uv pip install --no-deps \
+            "$RUNNER_TEMP/release-dist/peru_indicators-$RELEASE_VERSION-py3-none-any.whl"
+          .venv/bin/python -I -c 'import importlib.metadata as m, os, peru_indicators as p; expected = os.environ["RELEASE_VERSION"]; assert p.__version__ == m.version("peru-indicators") == expected; print("Installed release version verified:", expected)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-distributions-${{ steps.release.outputs.version }}
+          path: |
+            ${{ runner.temp }}/release-dist/peru_indicators-${{ steps.release.outputs.version }}-py3-none-any.whl
+            ${{ runner.temp }}/release-dist/peru_indicators-${{ steps.release.outputs.version }}.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: validate
+    if: github.event_name == 'release' || inputs.publish
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/peru-indicators/${{ needs.validate.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: pypi-distributions-${{ needs.validate.outputs.version }}
+          path: dist/
+      - name: Publish the exact validated GitHub release files
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- Add `extreme_poverty_rate` to the offline bilingual dictionary, using INEI's
+  basic-food-basket definition.
+- Load separate indicator definition resources while preserving the original
+  monetary-poverty definition file and recipe inputs unchanged.
+- Add a reproducible combined-dataset recipe: the original 81 total-poverty
+  observations plus three national extreme-poverty observations for 2022–2024.
+  Retain published 2024 confidence bounds and CV; earlier precision is unknown.
+- Keep dataset releases separate from the package. Different indicators can
+  have different geographic coverage within one topic/source-edition bundle.
+
+No departmental extreme-poverty point estimates are inferred from group
+confidence ranges. Data Commons export remains limited to the reviewed
+`poverty_rate` mapping. The existing dataset releases remain unchanged.
+
 ## 0.1.0 — 2026-12-10
 
 First library release, focused on INEI monetary poverty.

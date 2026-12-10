@@ -13,7 +13,7 @@ chlorination, continuous supply or a safely managed service.
 
 The first basic-services dataset contains the national observations for 2022,
 2023 and 2024 from INEI's *Encuesta Nacional de Programas Presupuestales:
-Indicadores de Resultados de los Programas Presupuestales, 2024*, published in
+Resultados de los Programas Presupuestales, 2024*, published in
 April 2025. It uses indicator 594, the Total row on page 51, and the definition
 on page 267 of the [source report](https://proyectos.inei.gob.pe/iinei/srienaho/Descarga/DocumentosMetodologicos/2024-18/26_Resultados_Programas_Presupuestales_2024.pdf).
 

@@ -7,8 +7,9 @@ and traceable sources. Built on INEI data and
 [inei-microdatos](https://github.com/fiorellarmartins/inei-microdatos).
 
 **Early development.** An offline indicator dictionary, explicit dataset downloads,
-and local queries. Datasets stay separate from the package and are grouped by
-topic and source edition. The package has not been published to PyPI.
+local queries, reproducible source recipes, and a verified Data Commons export.
+Datasets stay separate from the package and are grouped by topic and source
+edition. The package has not been published to PyPI.
 
 The [regional data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.2)
 contains 81 monetary poverty observations: Peru and 26 departmental/reporting
@@ -64,6 +65,11 @@ print(result.provenance)
 print(result.missing)
 ```
 
+Inspect `dataset.metadata` for the source edition, release status, and generation
+checksums. Query provenance preserves this information alongside the selected
+definitions, places and sources. Returned metadata and rows are independent
+copies; see [metadata and provenance](docs/metadata.md).
+
 `list_datasets()` returns metadata dictionaries, including available indicator
 IDs, place IDs, years, source edition, and download size. It does not select a
 dataset for you. `download_dataset()` requires an exact release and returns its
@@ -117,6 +123,28 @@ The [ENAHO diagnostic](recipes/ENAHO.md) independently recomputes the national
 2024 point rate from a separately downloaded Sumaria archive and compares its
 rounded value with this published series. It produces a validation report, not
 a calculated series, and does not estimate survey uncertainty.
+
+## Export for Data Commons
+
+```python
+from peru_indicators.exports import export_datacommons
+
+export_datacommons(
+    dataset,
+    "dc-input/inei_poverty",
+    indicator_id="poverty_rate",
+    series="inei-published",
+    referential="exclude",
+)
+```
+
+This explicit offline operation writes a new directory for the
+[pinned official Data Commons preprocessor](docs/datacommons.md), plus a quality
+and provenance manifest. Choose whether to include referential estimates on each
+export; standard Data Commons views do not automatically display their flags or
+confidence intervals. Missing values never become zero. This format has been
+round-trip checked with the official preprocessor; it does not publish to the
+central Data Commons graph or establish a partnership.
 
 ## Development
 

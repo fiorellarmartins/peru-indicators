@@ -60,6 +60,11 @@ indicator ID; use `search` to find it. Empty or unmatched searches return `[]`.
 The dictionary distinguishes `poverty_rate` (food and nonfood basic needs) from
 `extreme_poverty_rate` (the basic food basket only). Both use INEI's national,
 expenditure-based definitions; neither is an international-dollar poverty line.
+`public_water_network_population_rate` measures people whose household’s main
+water source is a public network, including public standpipes. It includes
+treated and untreated water; it does not measure drinking-water safety. See
+[basic-services definitions and scope](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/basic-services.md).
+
 A definition in the dictionary does not imply that every dataset release has
 observations for it. Inspect the selected dataset's `indicators` and `series`.
 
@@ -158,7 +163,7 @@ units, values, and quality fields. The input file's SHA-256 fingerprint is
 available as `dataset.sha256`; source-document hashes are provenance supplied by
 the dataset, not an automatic check of the remote documents.
 
-## Reproduce the published dataset
+## Reproduce the published datasets
 
 The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds the same dataset from an
 explicit local copy of the checksum-pinned INEI report. It preserves source
@@ -174,6 +179,10 @@ The [ENAHO diagnostic](https://github.com/fiorellarmartins/peru-indicators/blob/
 2024 point rate from a separately downloaded Sumaria archive and compares its
 rounded value with this published series. It produces a validation report, not
 a calculated series, and does not estimate survey uncertainty.
+
+The independent [water recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/WATER_2024.md)
+builds a national 2022–2024 public-network water series from the annual ENAPRES
+2024 publication. It keeps its own source definition and checksums.
 
 ## Export for Data Commons
 
@@ -209,6 +218,7 @@ Total poverty retains its reviewed national-poverty-line mapping. National
 extreme poverty uses a project-specific variable with INEI's food-basket
 definition, included in the export. It is distinct from international-dollar
 poverty measures and does not imply adoption by the central Data Commons graph.
+Water exports are not supported until their semantic mapping is reviewed.
 
 ## Development
 

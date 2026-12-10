@@ -87,6 +87,45 @@ def test_records_and_provenance_are_independent(tmp_path, document):
     assert dataset.get("synthetic_rate").rows() == result.rows()
 
 
+def test_metadata_and_query_preserve_reproduction_context_defensively(tmp_path, document):
+    document.update(
+        status="preview", source_edition="Synthetic edition",
+        generation={"recipe": "invented/v1", "inputs": [{"sha256": "0" * 64}]},
+        producer_extra={"annotations": ["Synthetic metadata"]},
+    )
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    metadata = dataset.metadata
+    assert metadata["id"] == dataset.id
+    assert metadata["release"] == dataset.release
+    assert metadata["schema_version"] == 1
+    assert not {"indicators", "places", "sources", "series", "observations"} & metadata.keys()
+    metadata["generation"]["inputs"][0]["sha256"] = "changed"
+    metadata["producer_extra"]["annotations"].clear()
+    assert dataset.metadata["generation"] == document["generation"]
+    assert dataset.metadata["producer_extra"] == document["producer_extra"]
+
+    result = dataset.get("synthetic_rate", places=["A"])
+    for key in ("status", "source_edition", "generation", "notes"):
+        assert result.provenance[key] == document[key]
+    assert result.provenance["metadata"] == dataset.metadata
+    provenance = result.provenance
+    provenance["generation"]["inputs"].clear()
+    provenance["metadata"]["producer_extra"]["annotations"].append("Changed")
+    assert result.provenance["generation"] == dataset.metadata["generation"] == document["generation"]
+    assert result.provenance["metadata"]["producer_extra"] == document["producer_extra"]
+
+
+@pytest.mark.parametrize("location", ["root", "source", "observation"])
+def test_exponent_overflow_rejected_at_all_json_levels(tmp_path, document, location):
+    target = document if location == "root" else document["sources" if location == "source" else "observations"][0]
+    target["extra_numeric"] = "OVERFLOW_SENTINEL"
+    payload = json.dumps(document).replace('"OVERFLOW_SENTINEL"', '1e999')
+    path = tmp_path / "overflow.json"
+    path.write_text(payload)
+    with pytest.raises(ValueError, match="Non-finite JSON number"):
+        load_dataset(path)
+
+
 def test_published_and_calculated_series_require_explicit_selection(tmp_path, document):
     document["sources"].append({**deepcopy(document["sources"][0]), "id": "calculated-source"})
     document["series"].append({**document["series"][0], "id": "calculated", "kind": "calculated",

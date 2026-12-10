@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "inei-monetary-poverty-2015-2024",
+      "release": "2026.12.10.1",
+      "title": "Peru monetary poverty — NATIONAL PREVIEW (2022–2024)",
+      "description": "Three published national monetary poverty observations for Peru in 2022, 2023, and 2024, manually transcribed from INEI’s 2015–2024 report. Excludes regional observations and other source years; not a complete or latest series.",
+      "source_edition": "Perú: Evolución de la Pobreza Monetaria, 2015–2024 (2025 publication)",
+      "indicators": [
+        "poverty_rate"
+      ],
+      "places": [
+        "pe"
+      ],
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data/2026.12.10.1/inei-monetary-poverty-2015-2024.json",
+      "sha256": "82212e11adc0395e1c88ce7c6981bc808a6e855d3b39ec2ab28c5b73969b468a",
+      "size_bytes": 5355
+    }
+  ]
+}

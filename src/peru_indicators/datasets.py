@@ -216,28 +216,54 @@ class Dataset:
     def series(self) -> list[dict]:
         return deepcopy(self._document["series"])
 
+    def _select_series(self, indicator_id: str, series: str | None) -> tuple[dict, dict]:
+        if not isinstance(indicator_id, str):
+            raise TypeError("Indicator ID must be a string.")
+        indicators = [i for i in self._document["indicators"] if i["id"] == indicator_id]
+        _require(bool(indicators), f"Unknown indicator: {indicator_id!r}.")
+        if series is not None and not _text(series):
+            raise TypeError("series must be a nonempty series ID string.")
+        available = {s["id"]: s for s in self._document["series"] if s["indicator_id"] == indicator_id}
+        if series is None:
+            _require(len(available) <= 1, "Multiple series are available; choose series explicitly.")
+            _require(bool(available), "No series are available for this indicator.")
+            series = next(iter(available))
+        _require(series in available, "Unknown series for this indicator.")
+        return indicators[0], available[series]
+
+    def coverage(self, indicator_id: str, *, series: str | None = None) -> dict:
+        """Describe recorded years per place, separating values from explicit nulls.
+
+        Zero and referential estimates have values. Missing/suppressed records
+        do not. Absent place/year pairs appear in neither list. When several
+        series exist, choose one explicitly, just as with get().
+        """
+        indicator, selected = self._select_series(indicator_id, series)
+        places = {}
+        for row in self._document["observations"]:
+            if row["indicator_id"] != indicator_id or row["series_id"] != selected["id"]:
+                continue
+            place = places.setdefault(row["place_id"], {
+                "place_id": row["place_id"], "years_with_values": [], "years_without_values": [],
+            })
+            key = "years_without_values" if row["value"] is None else "years_with_values"
+            place[key].append(row["year"])
+        for place in places.values():
+            place["years_with_values"].sort()
+            place["years_without_values"].sort()
+        return {"indicator_id": indicator["id"], "series_id": selected["id"],
+                "places": [places[place_id] for place_id in sorted(places)]}
+
     def get(self, indicator_id: str, *, places=None, years=None, series=None) -> ObservationResult:
         """Select annual observations without silently mixing series or boundaries.
 
         Places and years are collections of exact IDs or integer years. Series
         is one exact ID; when several exist, choose one explicitly.
         """
-        if not isinstance(indicator_id, str):
-            raise TypeError("Indicator ID must be a string.")
-        indicators = [i for i in self._document["indicators"] if i["id"] == indicator_id]
-        _require(bool(indicators), f"Unknown indicator: {indicator_id!r}.")
+        indicator, selected = self._select_series(indicator_id, series)
         place_ids, year_ids = _filter(places, "places"), _filter(years, "years", integer=True)
-        if series is not None and not _text(series):
-            raise TypeError("series must be a nonempty series ID string.")
-        available = {s["id"]: s for s in self._document["series"] if s["indicator_id"] == indicator_id}
-        if series is None:
-            _require(len(available) <= 1, "Multiple series are available; choose series explicitly.")
-            series_ids = set(available)
-        else:
-            series_ids = {series}
-        _require(series_ids <= available.keys(), "Unknown series for this indicator.")
-        selected_series = [available[s] for s in sorted(series_ids)]
-        candidates = [r for r in self._document["observations"] if r["indicator_id"] == indicator_id and r["series_id"] in series_ids]
+        selected_series = [selected]
+        candidates = [r for r in self._document["observations"] if r["indicator_id"] == indicator_id and r["series_id"] == selected["id"]]
         if place_ids is None:
             place_ids = {r["place_id"] for r in candidates}
         _require(place_ids <= {p["id"] for p in self._document["places"]}, "Unknown place ID.")
@@ -252,7 +278,7 @@ class Dataset:
         source_ids = {source for s in selected_series for source in s["source_ids"]}
         provenance = {"dataset_id": self.id, "release": self.release, "sha256": self.sha256,
                       "metadata": self.metadata,
-                      "indicators": indicators, "series": selected_series,
+                      "indicators": [indicator], "series": selected_series,
                       "sources": [s for s in self._document["sources"] if s["id"] in source_ids],
                       "places": [p for p in self._document["places"] if p["id"] in place_ids]}
         for key in ("notes", "source_edition", "status", "generation"):

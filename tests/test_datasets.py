@@ -228,3 +228,82 @@ def test_duplicate_json_keys_rejected(tmp_path, document):
     path.write_text(payload)
     with pytest.raises(ValueError, match="Duplicate JSON key: 'value'"):
         load_dataset(path)
+
+
+def test_coverage_separates_values_nulls_and_absent_pairs_offline(tmp_path, document, monkeypatch):
+    def no_network(*args, **kwargs):
+        raise AssertionError("Coverage must not access the network")
+
+    monkeypatch.setattr(socket.socket, "connect", no_network)
+    missing = {**document["observations"][1], "year": 2022, "status": "missing",
+               "note": "Synthetic missing value"}
+    document["observations"].append(missing)
+    document["places"].append({**document["places"][0], "id": "C"})
+    document["observations"].append({**missing, "place_id": "C"})
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    expected = {
+        "indicator_id": "synthetic_rate", "series_id": "published",
+        "places": [
+            {"place_id": "A", "years_with_values": [2023], "years_without_values": [2022, 2024]},
+            {"place_id": "B", "years_with_values": [2023], "years_without_values": []},
+            {"place_id": "C", "years_with_values": [], "years_without_values": [2022]},
+        ],
+    }
+    coverage = dataset.coverage("synthetic_rate")
+    assert coverage == expected  # Zero and referential estimates both have values.
+    coverage["places"][0]["years_with_values"].clear()
+    coverage["places"][0]["years_without_values"].append(1900)
+    coverage["places"][1]["place_id"] = "changed"
+    assert dataset.coverage("synthetic_rate") == expected
+    assert dataset.get("synthetic_rate", places=["A"], years=[2023]).rows()[0]["value"] == 0
+
+
+def test_coverage_is_specific_to_indicator_and_series(tmp_path, document):
+    document["indicators"].append({**document["indicators"][0], "id": "another_rate"})
+    document["series"].extend([
+        {**document["series"][0], "id": "another", "indicator_id": "another_rate"},
+        {**document["series"][0], "id": "calculated", "kind": "calculated"},
+    ])
+    document["observations"].extend([
+        {**document["observations"][2], "indicator_id": "another_rate", "series_id": "another"},
+        {**document["observations"][2], "series_id": "calculated", "year": 2020},
+    ])
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    assert dataset.coverage("another_rate")["places"] == [
+        {"place_id": "A", "years_with_values": [2023], "years_without_values": []},
+    ]
+    with pytest.raises(ValueError, match="choose series explicitly"):
+        dataset.coverage("synthetic_rate")
+    assert dataset.coverage("synthetic_rate", series="calculated") == {
+        "indicator_id": "synthetic_rate", "series_id": "calculated",
+        "places": [{"place_id": "A", "years_with_values": [2020], "years_without_values": []}],
+    }
+    assert len(dataset.coverage("synthetic_rate", series="published")["places"]) == 2
+    with pytest.raises(ValueError, match="Unknown series"):
+        dataset.coverage("another_rate", series="published")
+
+
+def test_coverage_of_empty_series_and_indicator_without_series(tmp_path, document):
+    document["observations"] = []
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    assert dataset.coverage("synthetic_rate") == {
+        "indicator_id": "synthetic_rate", "series_id": "published", "places": [],
+    }
+    document["series"] = []
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    for method in (dataset.coverage, dataset.get):
+        with pytest.raises(ValueError, match="No series"):
+            method("synthetic_rate")
+
+
+@pytest.mark.parametrize("indicator, series, error, message", [
+    (None, None, TypeError, "Indicator ID must be a string"),
+    ("unknown", None, ValueError, "Unknown indicator"),
+    ("synthetic_rate", ["published"], TypeError, "series must be"),
+    ("synthetic_rate", "unknown", ValueError, "Unknown series"),
+])
+def test_coverage_and_queries_share_identifier_validation(tmp_path, document, indicator, series, error, message):
+    dataset = load_dataset(write_dataset(tmp_path, document))
+    for method in (dataset.coverage, dataset.get):
+        with pytest.raises(error, match=message):
+            method(indicator, series=series)

@@ -105,8 +105,21 @@ dataset for you. `download_dataset()` requires an exact release and returns its
 local `Path`; there is no automatic “latest” upgrade.
 
 Catalog coverage lists describe the dataset as a whole. Different indicators
-can cover different places or years. Queries select coverage for one indicator
-and series, and explicitly requested places without coverage raise an error.
+can cover different places or years. Inspect one indicator's coverage locally:
+
+```python
+print(dataset.coverage("extreme_poverty_rate"))
+# {'indicator_id': 'extreme_poverty_rate',
+#  'series_id': 'inei-published-extreme-poverty',
+#  'places': [{'place_id': 'pe', 'years_with_values': [2022, 2023, 2024],
+#              'years_without_values': []}]}
+```
+
+Coverage separates numeric values (including zero and referential estimates)
+from explicit missing/suppressed records. Absent place/year pairs appear in
+neither list. See [coverage discovery](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/coverage.md).
+Queries select one indicator and series, and explicitly requested places without
+coverage raise an error.
 
 Only listing and downloading require a connection. Downloading checks the
 catalog, retrieves the selected file, and verifies its size, SHA-256, format,

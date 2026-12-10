@@ -10,10 +10,12 @@ and traceable sources. Built on INEI data and
 and local queries. Datasets stay separate from the package and are grouped by
 topic and source edition. The package has not been published to PyPI.
 
-The first [data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.1)
-contains only national monetary poverty observations for 2022–2024, from INEI's
-2015–2024 report. It does not contain departmental data or claim to be the latest
-INEI series.
+The [regional data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.2)
+contains 81 monetary poverty observations: Peru and 26 departmental/reporting
+areas for 2022–2024, from INEI’s 2015–2024 report. It preserves the source’s two
+Lima areas, published 2024 uncertainty, and referential flags. This is a subset
+of that report, not a claim to the latest INEI series. The earlier national-only
+release remains available unchanged.
 
 ## Install from source
 
@@ -49,7 +51,7 @@ available = pe.list_datasets()  # Fetches the small catalog, not the datasets
 
 path = pe.download_dataset(
     "inei-monetary-poverty-2015-2024",
-    release="2026.12.10.1",
+    release="2026.12.10.2",
     dest="data",
 )
 
@@ -78,7 +80,11 @@ Already have a compatible file? Use `pe.load_dataset("poverty.json")` directly.
 Queries use the dataset's definition snapshots and never download data or
 contact its source URLs. Omit `places` or `years` to select all available values.
 Place IDs must match the selected dataset; `pe` identifies Peru in the initial
-national preview. IDs are strings, so geographic codes retain leading zeroes.
+datasets. Administrative-area IDs retain two-digit INEI codes (for example,
+`"01"` for Amazonas and `"07"` for Callao). The two Lima reporting areas use
+`"inei:lima-metropolitana"` and `"inei:lima-provincias"`; neither is a whole Lima
+department estimate. Inspect `dataset.places` for labels and exact definitions.
+IDs are strings, so geographic codes retain leading zeroes.
 
 The metadata catalog lives in [`datasets/index.json`](datasets/index.json),
 outside the Python package. The observation files live in GitHub release assets.
@@ -99,6 +105,13 @@ within a file. Load-time validation checks references, duplicate observations,
 units, values, and quality fields. The input file's SHA-256 fingerprint is
 available as `dataset.sha256`; source-document hashes are provenance supplied by
 the dataset, not an automatic check of the remote documents.
+
+## Reproduce the published dataset
+
+The [offline source recipe](recipes/README.md) builds the same dataset from an
+explicit local copy of the checksum-pinned INEI report. It preserves source
+locators and hashes, validates all observations, and writes new output files
+outside the package.
 
 ## Development
 

@@ -22,6 +22,54 @@
       "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data/2026.12.10.1/inei-monetary-poverty-2015-2024.json",
       "sha256": "82212e11adc0395e1c88ce7c6981bc808a6e855d3b39ec2ab28c5b73969b468a",
       "size_bytes": 5355
+    },
+    {
+      "id": "inei-monetary-poverty-2015-2024",
+      "release": "2026.12.10.2",
+      "title": "Peru monetary poverty — national and departmental/reporting-area preview (2022–2024)",
+      "description": "National and 26 INEI departmental/reporting areas for 2022–2024, preserving Lima reporting boundaries and published 2024 precision. A subset of the 2015–2024 report, not complete coverage or the latest series.",
+      "source_edition": "Perú: Evolución de la Pobreza Monetaria, 2015–2024 (2025 publication)",
+      "indicators": [
+        "poverty_rate"
+      ],
+      "places": [
+        "pe",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "inei:lima-metropolitana",
+        "07",
+        "inei:lima-provincias",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data/2026.12.10.2/inei-monetary-poverty-2015-2024.json",
+      "sha256": "7692b2ea97e69637192dcf1d622c6bf029018f49ede9954bedda0db60caa01c4",
+      "size_bytes": 71793
     }
   ]
 }

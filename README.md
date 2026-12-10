@@ -9,7 +9,7 @@ and traceable sources. Built on INEI data and
 **Early development.** An offline indicator dictionary, explicit dataset downloads,
 local queries, reproducible source recipes, and a verified Data Commons export.
 Datasets stay separate from the package and are grouped by topic and source
-edition. The package has not been published to PyPI.
+edition. The library is available on [PyPI](https://pypi.org/project/peru-indicators/).
 
 The [regional data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.2)
 contains 81 monetary poverty observations: Peru and 26 departmental/reporting
@@ -20,15 +20,16 @@ release remains available unchanged.
 
 ## Install
 
-Requires Python 3.11 or newer. The first library version is distributed through
-[GitHub releases](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.1.0):
+Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install https://github.com/fiorellarmartins/peru-indicators/releases/download/v0.1.0/peru_indicators-0.1.0-py3-none-any.whl
+python -m pip install peru-indicators==0.1.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
-Download a selected dataset separately as shown below.
+Download a selected dataset separately as shown below. The identical wheel and
+source archive, with SHA-256 checksums, are also available in the
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.1.0).
 
 ### Install from source
 
@@ -80,7 +81,7 @@ print(result.missing)
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected
 definitions, places and sources. Returned metadata and rows are independent
-copies; see [metadata and provenance](docs/metadata.md).
+copies; see [metadata and provenance](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/metadata.md).
 
 `list_datasets()` returns metadata dictionaries, including available indicator
 IDs, place IDs, years, source edition, and download size. It does not select a
@@ -104,7 +105,7 @@ datasets. Administrative-area IDs retain two-digit INEI codes (for example,
 department estimate. Inspect `dataset.places` for labels and exact definitions.
 IDs are strings, so geographic codes retain leading zeroes.
 
-The metadata catalog lives in [`datasets/index.json`](datasets/index.json),
+The metadata catalog lives in [`datasets/index.json`](https://github.com/fiorellarmartins/peru-indicators/blob/main/datasets/index.json),
 outside the Python package. The observation files live in GitHub release assets.
 New data releases can be added without republishing the library. Both download
 functions accept `catalog_url=` for an alternative compatible HTTPS catalog.
@@ -126,12 +127,12 @@ the dataset, not an automatic check of the remote documents.
 
 ## Reproduce the published dataset
 
-The [offline source recipe](recipes/README.md) builds the same dataset from an
+The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds the same dataset from an
 explicit local copy of the checksum-pinned INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 
-The [ENAHO diagnostic](recipes/ENAHO.md) independently recomputes the national
+The [ENAHO diagnostic](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/ENAHO.md) independently recomputes the national
 2024 point rate from a separately downloaded Sumaria archive and compares its
 rounded value with this published series. It produces a validation report, not
 a calculated series, and does not estimate survey uncertainty.
@@ -151,7 +152,7 @@ export_datacommons(
 ```
 
 This explicit offline operation writes a new directory for the
-[pinned official Data Commons preprocessor](docs/datacommons.md), plus a quality
+[pinned official Data Commons preprocessor](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/datacommons.md), plus a quality
 and provenance manifest. Choose whether to include referential estimates on each
 export; standard Data Commons views do not automatically display their flags or
 confidence intervals. Missing values never become zero. This format has been

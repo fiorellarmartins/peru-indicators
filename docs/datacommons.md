@@ -139,6 +139,11 @@ Commas, apostrophes and ordinary Unicode remain supported. These restrictions
 apply to MCF metadata, not notes retained only in `quality.json`. The behavior
 comes from the pinned [MCF parser](https://github.com/datacommonsorg/import/blob/6d320109242e1537d7736f444f0cea11ad195237/simple/kg_util/mcf_parser.py).
 
+Follow the [reproducible validation guide](datacommons-validation.md) for the
+complete setup and the repository's offline checker. It compares all selected
+observations and emitted schema against the preprocessor's output, including
+units, geography, metadata and provenance.
+
 To validate an export, create a separate Python 3.11 environment for that pinned
 importer and install its `simple/requirements.txt`. From its `simple` directory:
 

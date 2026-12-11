@@ -79,7 +79,11 @@ records their hashes and the recipe's own hash. Identical reviewed inputs and
 recipe bytes produce identical outputs. Changed definitions require review;
 corrections must receive a new data release rather than replacing published
 assets. The package can load, query and describe this coverage offline. Data
-Commons export remains unsupported until its semantics receive a separate review.
+Commons export uses a project-specific definition that preserves the ENAPRES
+usual-household-resident denominator and public-network main-source categories.
+It does not equate this measure with safe drinking water or household coverage.
+See the [mapping](../docs/datacommons.md) and
+[reproducible validation workflow](../docs/datacommons-validation.md).
 
 Attribution: Instituto Nacional de Estadística e Informática - Encuesta Nacional
 de Programas Presupuestales. No explicit license or reproduction grant was

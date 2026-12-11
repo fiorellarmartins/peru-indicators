@@ -40,13 +40,13 @@ including standpipes, and preserves published 2024 uncertainty.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.4.0
+python -m pip install peru-indicators==0.5.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.4.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.5.0).
 
 ### Install from source
 
@@ -249,7 +249,24 @@ Total poverty retains its reviewed national-poverty-line mapping. National
 extreme poverty uses a project-specific variable with INEI's food-basket
 definition, included in the export. It is distinct from international-dollar
 poverty measures and does not imply adoption by the central Data Commons graph.
-Water exports are not supported until their semantic mapping is reviewed.
+National public-network water uses a project-specific definition with ENAPRES's
+usual-household-resident denominator and main-source categories. It does not
+claim safe drinking water or reuse a household-based measure.
+
+```python
+export_datacommons(
+    water,  # Loaded explicitly in the water example above
+    "dc-input/inei_water",
+    indicator_id="public_water_network_population_rate",
+    series="inei-enapres-published-water-network",
+    referential="exclude",
+)
+```
+
+The [reproducible validation guide](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/datacommons-validation.md)
+provides the pinned importer setup and an offline checker for observations,
+custom definitions, geography, units and provenance. The importer is installed
+separately and adds no library runtime dependencies.
 
 ## Development
 

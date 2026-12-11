@@ -170,7 +170,8 @@ can cover different places or years. Inspect one indicator's coverage locally:
 print(dataset.coverage("extreme_poverty_rate"))
 # {'indicator_id': 'extreme_poverty_rate',
 #  'series_id': 'inei-published-extreme-poverty',
-#  'places': [{'place_id': 'pe', 'years_with_values': [2022, 2023, 2024],
+#  'places': [{'place_id': 'pe',
+#              'years_with_values': [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
 #              'years_without_values': []}]}
 ```
 

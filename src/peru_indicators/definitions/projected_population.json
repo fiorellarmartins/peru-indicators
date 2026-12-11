@@ -1,0 +1,30 @@
+[
+  {
+    "id": "projected_population_count",
+    "label": {
+      "es": "Población total proyectada al 30 de junio",
+      "en": "Total projected population as of June 30"
+    },
+    "definition": {
+      "es": "Número de personas, de ambos sexos y todas las edades, proyectado por el INEI para el 30 de junio de cada año en el ámbito geográfico indicado.",
+      "en": "Number of persons of both sexes and all ages projected by INEI for June 30 of each year in the specified geographic area."
+    },
+    "unit": "count",
+    "population": "persons",
+    "frequency": "annual",
+    "aliases": ["población proyectada", "proyecciones de población", "projected population", "population projection", "midyear population", "población al 30 de junio"],
+    "notes": {
+      "es": "Es una proyección demográfica publicada, no un conteo de personas censadas ni un promedio anual. La edición 2018–2026 califica la información como preliminar y referencial hasta disponer de resultados definitivos del Censo 2025. Esa calificación no es una regla de coeficiente de variación ni una afirmación de precisión estadística. La geografía, la edición y la cobertura corresponden a cada conjunto de datos; Lima departamento y Callao son ámbitos separados.",
+      "en": "This is a published demographic projection, not a count of enumerated census persons or an annual average. The 2018–2026 edition labels the information preliminary and referential pending definitive 2025 census results. That qualification is not a coefficient-of-variation rule or a statement of statistical precision. Geography, edition and coverage belong to each dataset; Lima department and Callao are separate areas."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Perú: Población Total Proyectada al 30 de Junio de cada año, según Departamento, Provincia y Distrito, 2018-2026",
+        "url": "https://www.gob.pe/es/institucion/inei/informes-publicaciones/6894980-peru-projected-total-population-as-of-june-30-of-each-year-according-department-province-and-district-2018-2026",
+        "document_url": "https://cdn.www.gob.pe/uploads/document/file/8261096/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx?v=1768402069",
+        "locator": "Worksheet POB. PROYECTADA 2018-2026; title A2, qualification A3 and technical note A2122; years C5:K5. Publication page dated December 31, 2025."
+      }
+    ]
+  }
+]

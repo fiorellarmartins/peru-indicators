@@ -167,12 +167,42 @@ def test_failed_write_cleans_its_new_files(tmp_path, document, monkeypatch):
 
 
 def test_export_is_deterministic_and_mcf_text_is_quoted(tmp_path, document):
-    document["sources"][0]["publisher"] = 'Test "publisher"\nNode: dcid:Injected'
+    document["sources"][0]["publisher"] = "Perú, l'eau — publicador 💧"
     first = export(tmp_path, document, referential="include")
     second = export_datacommons(load(tmp_path, document), tmp_path / "again", indicator_id="poverty_rate",
                                 series="published", referential="include")
     assert {p.name: p.read_bytes() for p in first.iterdir()} == {p.name: p.read_bytes() for p in second.iterdir()}
-    assert '\nNode: dcid:Injected' not in (first / "metadata.mcf").read_text()
+    assert 'name: "Perú, l\'eau — publicador 💧"' in (first / "metadata.mcf").read_text()
+
+
+@pytest.mark.parametrize("text", [
+    *(f"Invented {chr(code)} method" for code in range(32)),
+    'Invented "quoted" method', "Invented \\ method", " method", "method ",
+    "\u00a0method", "method\u2028", "dcid:Person", "dcs:count", "schema:Person", "l:Person",
+])
+@pytest.mark.parametrize("field", ["method", "publisher"])
+def test_lossy_mcf_metadata_fails_before_output(tmp_path, document, text, field):
+    record = document["series"][0] if field == "method" else document["sources"][0]
+    record[field] = text
+    with pytest.raises(ValueError, match="pinned Data Commons importer"):
+        export(tmp_path, document, referential="include")
+    assert not (tmp_path / "export").exists()
+
+
+@pytest.mark.parametrize("text", [
+    "Perú, l'eau — método 💧", "a\u007fb", "a\u0085b", "a\u00a0b",
+    "a\u2028b", "a\u2029b", "\u200bmethod", "http://example.invalid",
+])
+def test_preservable_mcf_metadata_remains_supported(tmp_path, document, text):
+    document["series"][0]["method"] = text
+    output = export(tmp_path, document, referential="include")
+    assert f"description: {json.dumps(text, ensure_ascii=False)}\n" in (output / "metadata.mcf").read_text()
+
+
+def test_quality_only_notes_do_not_have_mcf_literal_restrictions(tmp_path, document):
+    document["notes"] = ['A "quoted" note\nwith a backslash \\ and newline']
+    output = export(tmp_path, document, referential="include")
+    assert json.loads((output / "quality.json").read_text())["provenance"]["notes"] == document["notes"]
 
 
 EXTREME_VARIABLE = "peru_indicators/Count_Person_BelowINEIExtremeMonetaryPovertyLine_AsAFractionOf_Count_Person"

@@ -130,6 +130,15 @@ That revision uses an `inputFiles` list and emits JSON-LD. It differs from the
 older map-shaped configuration and SQLite workflow described in some Custom Data
 Commons documentation. No importer dependencies are added to this package.
 
+The pinned importer cannot faithfully preserve every MCF text literal. Before
+creating the destination, the exporter rejects emitted metadata containing double
+quotes, backslashes or U+0000–U+001F control characters, leading/trailing
+whitespace, or the initial prefixes `dcid:`, `dcs:`, `schema:` and `l:` (which the
+importer interprets as references). It does not silently alter source text.
+Commas, apostrophes and ordinary Unicode remain supported. These restrictions
+apply to MCF metadata, not notes retained only in `quality.json`. The behavior
+comes from the pinned [MCF parser](https://github.com/datacommonsorg/import/blob/6d320109242e1537d7736f444f0cea11ad195237/simple/kg_util/mcf_parser.py).
+
 To validate an export, create a separate Python 3.11 environment for that pinned
 importer and install its `simple/requirements.txt`. From its `simple` directory:
 

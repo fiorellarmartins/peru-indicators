@@ -69,8 +69,20 @@ def _node(dcid: str, fields: dict[str, str]) -> str:
 
 
 def _literal(value: object) -> str:
-    # JSON quoting prevents source text from introducing MCF statements.
-    return json.dumps(str(value), ensure_ascii=False)
+    text = str(value)
+    # The pinned preprocessor reads CSV-style quotes, not JSON escapes, then
+    # strips whitespace and interprets reference prefixes even inside quotes.
+    # Reject lossy literals before any output is created; never rewrite metadata.
+    _require(not any(ord(char) < 32 or char in '"\\' for char in text),
+             "The pinned Data Commons importer cannot preserve MCF metadata "
+             "containing double quotes, backslashes or U+0000–U+001F controls")
+    _require(text == text.strip(),
+             "The pinned Data Commons importer cannot preserve MCF metadata "
+             "with leading or trailing whitespace")
+    _require(not text.startswith(("dcid:", "dcs:", "schema:", "l:")),
+             "The pinned Data Commons importer treats MCF metadata beginning "
+             "dcid:, dcs:, schema: or l: as references instead of text")
+    return json.dumps(text, ensure_ascii=False)
 
 
 def _extreme_schema(indicator: dict) -> str:

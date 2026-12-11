@@ -59,7 +59,8 @@ must remain distinguishable from published results.
 New recipes share the mechanical work of verifying inputs and writing validated
 bundles. Table layouts and statistical decisions remain explicit in each recipe.
 Previously published recipes and their pinned dependencies remain reproducible;
-reuse must not silently change old output.
+reuse must not silently change old output. See the
+[recipe authoring guide](recipes.md) for the shared functions and pinning pattern.
 
 ## Boundaries of the current implementation
 

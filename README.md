@@ -228,8 +228,8 @@ and [2025 services recipe](https://github.com/fiorellarmartins/peru-indicators/b
 reuse these tools and pin their dependencies. Historical recipes below remain
 unchanged.
 
-The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds the same dataset from an
-explicit local copy of the checksum-pinned INEI report. It preserves source
+The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds historical release `2026.12.10.2`: 81 observations from an
+explicit local copy of the checksum-pinned 2015–2024 INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 

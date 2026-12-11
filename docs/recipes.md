@@ -26,8 +26,8 @@ A recipe still checks its exact table titles, column order, row labels,
 denominator, geographic definitions, source flags and precision fields. The
 helper does not infer these from another edition. For example, a new poverty
 edition must review its two Lima reporting areas and its revised historical
-estimates; a new services edition must review the main-source categories and
-usual-resident denominator. Shared extraction does not establish comparability.
+estimates; a new services edition must review service categories and
+whether its denominator is people, households or dwellings. Shared extraction does not establish comparability.
 
 `validate_document` lets each recipe require its reviewed observations before
 writing. `write_bundle` independently checks identity and schema, then derives

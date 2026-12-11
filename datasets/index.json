@@ -229,6 +229,59 @@
       "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.2/inei-basic-services-2025.json",
       "sha256": "2bceaf747c25ef2bcdf86095585c3fd600cf6180276e49e89c7b04137ac7d369",
       "size_bytes": 41491
+    },
+    {
+      "id": "inei-population-projections-2018-2026",
+      "release": "2026.12.11.3",
+      "title": "Peru projected population at June 30: country and departments, 2018-2026",
+      "description": "234 direct published integer projections for Peru, 24 departments and Callao. Full Lima is separate from Callao. The pinned source edition is preliminary and referential; no confidence intervals or CVs are supplied.",
+      "source_edition": "INEI population projections 2018-2026; publication dated 2025-12-31; workbook snapshot modified 2026-01-09",
+      "indicators": [
+        "projected_population_count"
+      ],
+      "places": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "pe"
+      ],
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.3/inei-population-projections-2018-2026.json",
+      "sha256": "f6f2ca25d231b502f1a18824c3204d2a01c7941c2cf0aec1510039a9b61d68cc",
+      "size_bytes": 251587
     }
   ]
 }

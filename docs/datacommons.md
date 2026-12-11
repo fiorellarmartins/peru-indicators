@@ -15,6 +15,8 @@ unchanged indicator label does not opt another edition into the exporter. Adding
 a reviewed edition means adding an explicit profile, with its allowed indicators,
 years, place versions and reporting-area identity. New service indicators need
 their own semantic review and are not enabled by the poverty profile.
+Population projections also remain unsupported: their count units, June 30
+reference dates and full-Lima geography need a separate reviewed mapping.
 
 `poverty_rate` supports the reviewed national and departmental/reporting areas.
 `extreme_poverty_rate` supports national observations only and defines a separate

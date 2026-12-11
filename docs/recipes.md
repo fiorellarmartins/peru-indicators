@@ -26,8 +26,8 @@ A recipe still checks its exact table titles, column order, row labels,
 denominator, geographic definitions, source flags and precision fields. The
 helper does not infer these from another edition. For example, a new poverty
 edition must review its two Lima reporting areas and its revised historical
-estimates; a new services edition must review the main-source categories and
-usual-resident denominator. Shared extraction does not establish comparability.
+estimates; a new services edition must review service categories and
+whether its denominator is people, households or dwellings. Shared extraction does not establish comparability.
 
 `validate_document` lets each recipe require its reviewed observations before
 writing. `write_bundle` independently checks identity and schema, then derives
@@ -97,3 +97,17 @@ Validate real reviewed sources separately outside the repository. Before a
 release, also reproduce the historical assets and compare their published
 checksums. Do not generalize a historical parser merely to accommodate a new
 edition; keep the old bytes and add the reviewed new recipe.
+
+## Worked examples
+
+The [2016–2025 poverty recipe](../recipes/POVERTY_2025.md) reuses the verified
+geographic crosswalk and common I/O functions, then applies its own precision
+and Lima-boundary checks. The [2025 services recipe](../recipes/SERVICES_2025.md)
+shares one reviewed table parser across three explicit indicator specifications.
+
+For a similar addition, reuse those operations, add the source-specific
+specification and definition, verify the changed table against its source, and
+publish a new immutable bundle. A genuinely different layout gets its own parser;
+it does not need a change to the query API or to historical recipes. The growing
+collection of reviewed examples should reduce the work for the next source
+without hiding the decisions that give each number its meaning.

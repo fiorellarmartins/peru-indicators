@@ -103,6 +103,12 @@ For release `2026.12.10.3`, the three observation counts are respectively 81, 78
 and 3. The separate water release produces three observations. The count changes reflect the explicit referential policy and indicator
 coverage. They are not hardcoded into the checker.
 
+The newer poverty release `2026.12.11.1` uses the same three export calls with
+its separately loaded file. Its counts are 270 (include), 267 (exclude), and 10
+(national extreme poverty), covering 2016–2025. Its Lima reporting-area node
+has a separate edition identity. The three new household/dwelling services
+indicators do not yet have reviewed Data Commons mappings.
+
 For another supported export, use its directory basename for `--imports` and
 pass that directory to `--export-dir`. The custom schema check reads the emitted
 MCF and therefore covers every emitted variable, property, enumeration, value
@@ -158,6 +164,8 @@ manual archive from releases built by the public recipes:
 | `2026.12.10.2` | `recipes.inei_poverty_2024`: 81 total-poverty observations. |
 | `2026.12.10.3` | `recipes.inei_poverty_2024_extended`: the same 81 observations plus three national extreme-poverty observations. |
 | `2026.12.10.4` | `recipes.inei_water_2024`: three national public-water-network observations. |
+| `2026.12.11.1` | `recipes.inei_poverty_2025`: 270 total-poverty and ten national extreme-poverty observations. |
+| `2026.12.11.2` | `recipes.inei_services_2025`: 33 national household-water, household-sanitation and dwelling-electricity observations; no Data Commons mappings yet. |
 
 From this repository checkout, with Poppler's `pdftotext` installed, pass the
 explicit local source PDFs and three new output directories outside the checkout:

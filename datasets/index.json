@@ -141,6 +141,94 @@
       "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.10.4/inei-basic-services-2024.json",
       "sha256": "269452b2d6993362d05b9d5fb6469cb09a291dcaaac26cf518514f3d36016368",
       "size_bytes": 8487
+    },
+    {
+      "id": "inei-monetary-poverty-2016-2025",
+      "release": "2026.12.11.1",
+      "title": "Peru poverty preview: total poverty in 27 areas; extreme poverty national only (2016–2025)",
+      "description": "Total monetary poverty: national and 26 INEI departmental/reporting areas. Extreme monetary poverty: national only. Both cover 2016–2025 with published 2025 precision and one-decimal table values. Other disaggregations are excluded; not complete source coverage or a claim to the latest series.",
+      "source_edition": "Perú: Evolución de la Pobreza Monetaria, 2016–2025 (2026 publication)",
+      "indicators": [
+        "extreme_poverty_rate",
+        "poverty_rate"
+      ],
+      "places": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "inei:lima-metropolitana",
+        "inei:lima-provincias",
+        "pe"
+      ],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.1/inei-monetary-poverty-2016-2025.json",
+      "sha256": "c4a30ee0518d32fbbeda25d1b810acd5fbcd887de36866e9acb9c260d86763af",
+      "size_bytes": 201864
+    },
+    {
+      "id": "inei-basic-services-2025",
+      "release": "2026.12.11.2",
+      "title": "Peru basic services: household water and sanitation, dwelling electricity (2015-2025)",
+      "description": "33 national annual published ENAPRES estimates with explicit household/dwelling denominators. Numeric precision is unavailable; sanitation collection interruptions are preserved.",
+      "source_edition": "ENAPRES 2025 (July 2026 annual publication)",
+      "indicators": [
+        "public_electricity_network_dwelling_rate",
+        "public_water_network_household_rate",
+        "sanitary_excreta_disposal_household_rate"
+      ],
+      "places": [
+        "pe"
+      ],
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.2/inei-basic-services-2025.json",
+      "sha256": "2bceaf747c25ef2bcdf86095585c3fd600cf6180276e49e89c7b04137ac7d369",
+      "size_bytes": 41491
     }
   ]
 }

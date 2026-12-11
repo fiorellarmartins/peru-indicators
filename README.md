@@ -11,18 +11,18 @@ local queries, reproducible source recipes, and a verified Data Commons export.
 Datasets stay separate from the package and are grouped by topic and source
 edition. The library is available on [PyPI](https://pypi.org/project/peru-indicators/).
 
-The [poverty data preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.3)
-contains 84 observations for 2022–2024 from INEI’s 2015–2024 report: 81 total
-monetary-poverty observations for Peru and 26 departmental/reporting areas, plus
-three national extreme-poverty observations. It preserves the source’s two Lima
-areas, published 2024 uncertainty, and referential flags. Extreme poverty has
-national coverage only. This is a subset of that report, not a claim to the latest
-INEI series. Earlier dataset releases remain available unchanged.
+The [2016–2025 poverty snapshot](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.11.1)
+contains 280 observations: total monetary poverty for Peru and 26 INEI reporting
+areas over ten years, plus ten national extreme-poverty observations. It preserves
+the source's two Lima areas and published 2025 uncertainty. Older snapshots remain
+available unchanged.
 
-The separate [water preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.4)
-contains three national annual observations for 2022–2024 from ENAPRES 2024.
-It measures people whose household’s main water source is a public network,
-including standpipes, and preserves published 2024 uncertainty.
+The [2025 basic-services snapshot](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.11.2)
+contains 33 national observations for 2015–2025: household water-network coverage,
+household sanitary-excreta disposal and dwelling electricity-network coverage.
+The [2024 population-water snapshot](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.4)
+still supplies three national person-based observations for 2022–2024. Household,
+dwelling and person percentages answer different questions and have separate IDs.
 
 ## How the pieces fit
 
@@ -44,13 +44,13 @@ turning a new source into a reproducible dataset.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.5.0
+python -m pip install peru-indicators==0.6.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.5.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.6.0).
 
 ### Install from source
 
@@ -96,8 +96,8 @@ List the available datasets and explicitly choose a version to download:
 available = pe.list_datasets()  # Fetches the small catalog, not the datasets
 
 path = pe.download_dataset(
-    "inei-monetary-poverty-2015-2024",
-    release="2026.12.10.3",
+    "inei-monetary-poverty-2016-2025",
+    release="2026.12.11.1",
     dest="data",
 )
 
@@ -113,11 +113,11 @@ extreme = dataset.get("extreme_poverty_rate", places=["pe"], years=[2022, 2023, 
 print(extreme.rows())
 ```
 
-National extreme monetary poverty is 5.0%, 5.7% and 5.5% for 2022–2024 in this
-release. The source provides a 2024 95% confidence interval of 5.0–6.0% and CV of
-4.5%; earlier precision is unknown. These observations have their own source
-locator and `inei-published-extreme-poverty` series. Departmental extreme-poverty
-group intervals are not individual point estimates and are not included.
+This edition supplies total and national extreme poverty for 2016–2025.
+Published confidence bounds and CVs are available for 2025; earlier numeric
+precision is unknown in this source table. Extreme poverty has its own
+`inei-published-extreme-poverty` series and national coverage only. Departmental
+robust-group intervals are not individual point estimates and are not included.
 
 Basic services use a separate topic/source-edition dataset with the same API:
 
@@ -133,6 +133,25 @@ print(water.get("public_water_network_population_rate", places=["pe"]).rows())
 The definition measures people, not households, and does not establish water
 safety or continuous service. The source edition and limitations are explained
 in [basic services](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/basic-services.md).
+
+
+The newer services edition has different denominators and its own dataset:
+
+```python
+services_path = pe.download_dataset(
+    "inei-basic-services-2025", release="2026.12.11.2", dest="data"
+)
+services = pe.load_dataset(services_path)
+print(services.get("sanitary_excreta_disposal_household_rate", places=["pe"]).rows())
+print(services.get("public_electricity_network_dwelling_rate", places=["pe"]).rows())
+```
+
+`public_water_network_household_rate` is also available in that snapshot. It
+measures households, so it does not replace the population-water series. The
+sanitation definition includes public sewerage and qualifying latrines; the
+electricity definition measures dwelling connections. These tables provide no
+numeric precision, which remains unknown. Collection-interruption notes are
+preserved in the dataset.
 
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected
@@ -151,7 +170,8 @@ can cover different places or years. Inspect one indicator's coverage locally:
 print(dataset.coverage("extreme_poverty_rate"))
 # {'indicator_id': 'extreme_poverty_rate',
 #  'series_id': 'inei-published-extreme-poverty',
-#  'places': [{'place_id': 'pe', 'years_with_values': [2022, 2023, 2024],
+#  'places': [{'place_id': 'pe',
+#              'years_with_values': [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
 #              'years_without_values': []}]}
 ```
 
@@ -200,8 +220,16 @@ the dataset, not an automatic check of the remote documents.
 
 ## Reproduce the published datasets
 
-The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds the same dataset from an
-explicit local copy of the checksum-pinned INEI report. It preserves source
+New editions use [shared, versioned recipe tools](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/recipes.md)
+for verified input snapshots and validated output bundles. Their source-specific
+parsers retain exact definitions, column checks and quality rules. The
+[2016–2025 poverty recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/POVERTY_2025.md)
+and [2025 services recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/SERVICES_2025.md)
+reuse these tools and pin their dependencies. Historical recipes below remain
+unchanged.
+
+The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds historical release `2026.12.10.2`: 81 observations from an
+explicit local copy of the checksum-pinned 2015–2024 INEI report. It preserves source
 locators and hashes, validates all observations, and writes new output files
 outside the package.
 
@@ -266,6 +294,10 @@ export_datacommons(
     referential="exclude",
 )
 ```
+
+The newer household-water, household-sanitation and dwelling-electricity
+indicators are queryable locally but do not yet have reviewed Data Commons
+mappings; exporting them fails explicitly.
 
 The [reproducible validation guide](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/datacommons-validation.md)
 provides the pinned importer setup and an offline checker for observations,

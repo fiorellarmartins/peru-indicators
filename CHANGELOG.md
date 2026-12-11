@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0 — 2026-12-11
+
+- Add frozen shared recipe support for verified source snapshots, PDF extraction,
+  deterministic validation and non-overwriting release bundles. New recipes pin
+  the helper and resource hashes; historical recipes remain unchanged.
+- Add the 2016–2025 poverty edition: total poverty for national and 26 reporting
+  areas, plus national extreme poverty, with published 2025 precision.
+- Add national 2015–2025 household public-water-network coverage, household
+  sanitary-excreta disposal and dwelling public-electricity-network coverage.
+  Each definition retains its published denominator; population water stays
+  distinct from household water.
+- Add explicit reviewed edition profiles for poverty Data Commons exports.
+  The three new services definitions await separate semantic export review.
+- Document source families, implemented coverage and the reusable recipe workflow.
+
+Dataset assets remain separate and immutable. Older releases, definition
+resources and recipe outputs retain their original bytes. The query package
+still has no runtime dependencies.
+
 ## 0.5.0 — 2026-12-10
 
 - Export the national public-water-network series with a project-specific Data

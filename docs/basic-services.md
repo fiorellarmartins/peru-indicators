@@ -1,4 +1,19 @@
-# Public water network access
+# Basic services and their denominators
+
+Two source editions answer different questions. Choose the indicator by its
+denominator, not just by the service name:
+
+| Indicator | Denominator | Available national years |
+|---|---|---|
+| `public_water_network_population_rate` | Usual household residents | 2022–2024, ENAPRES 2024 edition |
+| `public_water_network_household_rate` | Households | 2015–2025, ENAPRES 2025 edition |
+| `sanitary_excreta_disposal_household_rate` | Households | 2015–2025, ENAPRES 2025 edition |
+| `public_electricity_network_dwelling_rate` | Dwellings | 2015–2025, ENAPRES 2025 edition |
+
+The newer household water series does not update or replace the population
+series. The same service can cover a different share of households and people.
+
+## Population water: the 2024 edition
 
 `public_water_network_population_rate` is the percentage of usual household
 residents whose household's main water source is a public network. INEI includes
@@ -79,3 +94,42 @@ This mapping does not equate public-network access with basic or safely managed
 drinking-water services, and it does not imply acceptance into the central Data
 Commons graph. Regional water exports remain unsupported until their coverage
 and geographic mapping are reviewed.
+
+
+## Household services and dwelling electricity: the 2025 edition
+
+The separate `inei-basic-services-2025` snapshot follows INEI's published annual
+tables. It adds 33 national observations across three indicators:
+
+- **Household public-water-network coverage:** the household measure has its own
+  definition and series; it is not converted into a population percentage.
+- **Household sanitary-excreta disposal:** public sewerage inside the dwelling or
+  outside it within the building, or a latrine meeting the source's observed
+  sanitary requirements. This is broader than sewer connection alone and does
+  not establish WHO safely managed sanitation.
+- **Dwelling public-electricity-network coverage:** installation of the public
+  network service, not continuous availability or electricity consumption.
+
+The selected tables do not provide numeric confidence intervals, CVs or sample
+counts. Their asterisks concern significance of year-to-year changes, not
+referential classification of an estimate. Precision is left unknown. Source
+notes about interrupted collection in 2020 and 2021 are retained; a single table
+of annual values does not erase those comparability limits.
+
+```python
+path = pe.download_dataset(
+    "inei-basic-services-2025", release="2026.12.11.2", dest="data"
+)
+services = pe.load_dataset(path)
+print(services.coverage("sanitary_excreta_disposal_household_rate"))
+print(services.get("sanitary_excreta_disposal_household_rate", places=["pe"]).rows())
+```
+
+See the [2025 recipe](../recipes/SERVICES_2025.md) for exact definitions, source
+locations, input hashes and reconstruction. All three measures share one reviewed
+table-layout parser and the versioned recipe I/O helper; their statistical
+meaning remains explicit per indicator.
+
+The new household and dwelling indicators are available for offline queries.
+Their Data Commons mappings have not yet been reviewed, so exporting them fails
+explicitly. The existing population-water mapping remains available.

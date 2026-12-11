@@ -136,7 +136,7 @@ def test_extracts_verified_snapshot_and_handles_missing_poppler(tmp_path, monkey
         recipe.extract_pages(source)
 
 
-def test_outputs_deterministic_and_data_commons_remains_unsupported(pages, tmp_path):
+def test_outputs_deterministic_and_data_commons_preserves_water_scope(pages, tmp_path):
     document = recipe.make_document(pages)
     first, second = tmp_path / "first", tmp_path / "second"
     summary = recipe.write_outputs(document, first)
@@ -150,11 +150,12 @@ def test_outputs_deterministic_and_data_commons_remains_unsupported(pages, tmp_p
     assert dataset.coverage(recipe.INDICATOR_ID)["places"] == [
         {"place_id": "pe", "years_with_values": [2022, 2023, 2024], "years_without_values": []},
     ]
-    target = tmp_path / "unsupported-export"
-    with pytest.raises(ValueError, match="Only the reviewed"):
-        export_datacommons(dataset, target, indicator_id=recipe.INDICATOR_ID,
-                          series=recipe.SERIES_ID, referential="exclude")
-    assert not target.exists()
+    target = export_datacommons(dataset, tmp_path / "water-export", indicator_id=recipe.INDICATOR_ID,
+                               series=recipe.SERIES_ID, referential="exclude")
+    quality = json.loads((target / "quality.json").read_text())
+    assert quality["counts"]["exported"] == 3
+    assert quality["observations"] == dataset.get(recipe.INDICATOR_ID).rows()
+    assert "ENAPRESUsualHouseholdResident" in quality["statistical_variable"]
     before = {p.name: p.read_bytes() for p in first.iterdir()}
     with pytest.raises(FileExistsError):
         recipe.write_outputs(document, first)

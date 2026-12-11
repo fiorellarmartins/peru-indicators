@@ -1,12 +1,15 @@
 # Export to the Data Commons preprocessor
 
-The first exporter supports the reviewed INEI 2015–2024 monetary-poverty dataset,
-with observations for 2022–2024. It writes local files; it does not publish data,
-contact Data Commons, or start a website.
+The exporter supports the reviewed INEI monetary-poverty and ENAPRES
+public-water-network datasets, with observations for 2022–2024. It writes local
+files; it does not publish data, contact Data Commons, or start a website.
 
 `poverty_rate` supports the reviewed national and departmental/reporting areas.
 `extreme_poverty_rate` supports national observations only and defines a separate
 project-specific variable for INEI's food-basket expenditure threshold.
+`public_water_network_population_rate` also supports national observations only,
+using a separate project-specific variable with an explicit usual-resident
+denominator. Each call exports one indicator and one series.
 
 ```python
 from peru_indicators import load_dataset
@@ -26,6 +29,15 @@ extreme_dir = export_datacommons(
     "dc-input/inei_extreme_poverty",
     indicator_id="extreme_poverty_rate",
     series="inei-published-extreme-poverty",
+    referential="exclude",
+)
+
+water = load_dataset("inei-basic-services-2024.json")
+water_dir = export_datacommons(
+    water,
+    "dc-input/inei_water",
+    indicator_id="public_water_network_population_rate",
+    series="inei-enapres-published-water-network",
     referential="exclude",
 )
 ```
@@ -76,6 +88,27 @@ food-insecurity measures, or the US Census-specific `povertyStatus` property.
 Published and calculated series keep distinct measurement methods and provenance;
 the mapping does not make them interchangeable.
 
+For water, the project-defined variable is
+`peru_indicators/Count_ENAPRESUsualHouseholdResident_PublicWaterNetwork_AsAFractionOf_Count_ENAPRESUsualHouseholdResident`.
+It preserves INEI's **usual household resident** denominator and the household's
+**main** source: a public network inside the dwelling, outside the dwelling but
+inside the building, or a public standpipe. Both treated and untreated water count.
+
+Its six schema nodes define a usual-resident class derived from `Person`, the
+denominator count variable, a main-source enumeration and public-network value,
+the main-source property, and the percentage variable. The scoped class and
+denominator make the household-residency eligibility explicit rather than
+equating it with generic total population. They do not add new data: **no
+denominator-count observations are generated**. Values remain percentages, and
+the exact schema and original indicator definition accompany `quality.json`.
+
+This variable does not assert drinking-water safety, continuous availability or
+collection time. It is not equivalent to the WHO/SDG basic drinking-water measure, which
+includes other improved sources and a collection-time condition, or to safely
+managed drinking water. The project definition has not been adopted by the base
+Data Commons graph. See [basic-services scope](basic-services.md) for the source
+choices and survey vintage.
+
 The total-poverty geographic crosswalk maps Peru and reviewed department reporting
 areas to existing graph IDs. Lima Metropolitana maps to Lima Province
 `wikidataId/Q579240` (43 districts, excluding Callao). It does not infer membership
@@ -85,8 +118,9 @@ maps to the complete Lima Department. Unknown place IDs, changed place versions,
 different indicator definitions and unreviewed years fail explicitly.
 Extreme-poverty exports reject regional observations until their mapping and
 source coverage have been reviewed separately. Each indicator is checked against
-its own dictionary definition; total and extreme poverty are never combined in
-one export.
+its own dictionary definition; indicators are never combined in one export.
+Water exports require the national `inei-enapres-2024-national` place version and
+also reject regional observations. Using a poverty place version for water fails.
 
 ## Importer compatibility and validation
 
@@ -95,6 +129,15 @@ This exporter targets the official Python preprocessor at revision
 That revision uses an `inputFiles` list and emits JSON-LD. It differs from the
 older map-shaped configuration and SQLite workflow described in some Custom Data
 Commons documentation. No importer dependencies are added to this package.
+
+The pinned importer cannot faithfully preserve every MCF text literal. Before
+creating the destination, the exporter rejects emitted metadata containing double
+quotes, backslashes or U+0000–U+001F control characters, leading/trailing
+whitespace, or the initial prefixes `dcid:`, `dcs:`, `schema:` and `l:` (which the
+importer interprets as references). It does not silently alter source text.
+Commas, apostrophes and ordinary Unicode remain supported. These restrictions
+apply to MCF metadata, not notes retained only in `quality.json`. The behavior
+comes from the pinned [MCF parser](https://github.com/datacommonsorg/import/blob/6d320109242e1537d7736f444f0cea11ad195237/simple/kg_util/mcf_parser.py).
 
 To validate an export, create a separate Python 3.11 environment for that pinned
 importer and install its `simple/requirements.txt`. From its `simple` directory:
@@ -118,6 +161,8 @@ The pinned preprocessor was exercised offline on all three published national
 extreme-poverty observations and the existing 81-row/78-row total-poverty exports
 (include/exclude referential estimates). Validation checks the custom definition
 nodes as well as the observation values, IDs, units, methods and provenance.
+The three national water observations and all six custom schema nodes were also
+validated through that offline preprocessor; no denominator observations appear.
 
 Relevant upstream specifications:
 
@@ -128,3 +173,5 @@ Relevant upstream specifications:
 - [Custom properties and enumerations](https://docs.datacommons.org/custom_dc/custom_entities.html#step-1a-define-properties-of-the-entity-type-if-needed)
 - [Existing proportion structure](https://datacommons.org/browser/Count_Person_18OrMoreYears_FoodInsecurity_AsAFractionOf_Count_Person_18OrMoreYears)
 - [US Census poverty-status range](https://datacommons.org/browser/povertyStatus)
+- [WHO basic drinking-water definition](https://www.who.int/data/gho/data/indicators/indicator-details/GHO/population-using-at-least-basic-drinking-water-services-%28-%29)
+- [WHO/UNICEF drinking-water service levels](https://washdata.org/topics/drinking-water)

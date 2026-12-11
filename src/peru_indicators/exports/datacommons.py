@@ -1,4 +1,4 @@
-"""Bounded INEI poverty export for the pinned Data Commons preprocessor.
+"""Bounded INEI indicator export for the pinned Data Commons preprocessor.
 
 This writes local files only. It neither imports nor publishes to Data Commons.
 """
@@ -22,6 +22,15 @@ _EXTREME_VARIABLE = (
 _EXTREME_STATUS = "peru_indicators/BelowINEIExtremeMonetaryPovertyLine"
 _POVERTY_STATUS = "peru_indicators/ineiMonetaryPovertyStatus"
 _POVERTY_ENUM = "peru_indicators/INEIMonetaryPovertyStatusEnum"
+_WATER_POPULATION = "peru_indicators/ENAPRESUsualHouseholdResident"
+_WATER_DENOMINATOR = "peru_indicators/Count_ENAPRESUsualHouseholdResident"
+_WATER_ENUM = "peru_indicators/ENAPRESMainWaterSourceEnum"
+_WATER_SOURCE = "peru_indicators/PublicWaterNetwork"
+_WATER_PROPERTY = "peru_indicators/enapresMainWaterSource"
+_WATER_VARIABLE = (
+    "peru_indicators/Count_ENAPRESUsualHouseholdResident_PublicWaterNetwork"
+    "_AsAFractionOf_Count_ENAPRESUsualHouseholdResident"
+)
 _AREA_VERSION = "inei-poverty-2015-2024-reporting-areas"
 _NINE_PROVINCES = {
     "1502": "Q1422596", "1503": "Q1422587", "1504": "Q1422611",
@@ -60,8 +69,20 @@ def _node(dcid: str, fields: dict[str, str]) -> str:
 
 
 def _literal(value: object) -> str:
-    # JSON quoting prevents source text from introducing MCF statements.
-    return json.dumps(str(value), ensure_ascii=False)
+    text = str(value)
+    # The pinned preprocessor reads CSV-style quotes, not JSON escapes, then
+    # strips whitespace and interprets reference prefixes even inside quotes.
+    # Reject lossy literals before any output is created; never rewrite metadata.
+    _require(not any(ord(char) < 32 or char in '"\\' for char in text),
+             "The pinned Data Commons importer cannot preserve MCF metadata "
+             "containing double quotes, backslashes or U+0000–U+001F controls")
+    _require(text == text.strip(),
+             "The pinned Data Commons importer cannot preserve MCF metadata "
+             "with leading or trailing whitespace")
+    _require(not text.startswith(("dcid:", "dcs:", "schema:", "l:")),
+             "The pinned Data Commons importer treats MCF metadata beginning "
+             "dcid:, dcs:, schema: or l: as references instead of text")
+    return json.dumps(text, ensure_ascii=False)
 
 
 def _extreme_schema(indicator: dict) -> str:
@@ -96,10 +117,63 @@ def _extreme_schema(indicator: dict) -> str:
     ])
 
 
-def _place(place: dict) -> str:
+def _water_schema(indicator: dict) -> str:
+    """Keep the survey's resident denominator distinct from generic population."""
+    return "".join([
+        _node(_WATER_POPULATION, {
+            "typeOf": "schema:Class", "subClassOf": "schema:Person",
+            "name": _literal("ENAPRES usual household resident"),
+            "description": _literal("Person who is a household member and has not been absent "
+                                    "for six months or more, or is not a household member but "
+                                    "has been present for six months or more. ENAPRES 2024 "
+                                    "indicator 594, methodology page 267."),
+        }),
+        _node(_WATER_DENOMINATOR, {
+            "typeOf": "dcs:StatisticalVariable",
+            "name": _literal("Number of ENAPRES usual household residents"),
+            "description": _literal("Denominator population for ENAPRES indicator 594. "
+                                    "Defined for the proportion's meaning; no denominator "
+                                    "count observations are supplied by this export."),
+            "populationType": f"dcid:{_WATER_POPULATION}",
+            "measuredProperty": "dcs:count", "statType": "dcs:measuredValue",
+        }),
+        _node(_WATER_ENUM, {
+            "typeOf": "schema:Class", "subClassOf": "schema:Enumeration",
+            "name": _literal("ENAPRES main household water source"),
+        }),
+        _node(_WATER_SOURCE, {
+            "typeOf": f"dcid:{_WATER_ENUM}", "name": _literal("Public water network"),
+            "description": _literal("Main household water source is a public network inside "
+                                    "the dwelling, outside the dwelling but inside the building, "
+                                    "or a public standpipe (ENAPRES question 135 codes 1, 2 or 3). "
+                                    "Includes treated or untreated water; implies neither safe "
+                                    "drinking water nor continuous availability."),
+        }),
+        _node(_WATER_PROPERTY, {
+            "typeOf": "schema:Property", "name": _literal("ENAPRES main household water source"),
+            "description": _literal("Main water source of the usual resident's household."),
+            "domainIncludes": f"dcid:{_WATER_POPULATION}", "rangeIncludes": f"dcid:{_WATER_ENUM}",
+        }),
+        _node(_WATER_VARIABLE, {
+            "typeOf": "dcs:StatisticalVariable",
+            "name": _literal("ENAPRES usual residents with public water network access (percent)"),
+            "description": _literal(indicator["definition"]["en"] +
+                                    " Includes treated or untreated water; does not establish "
+                                    "water safety, collection time or continuous supply."),
+            "populationType": f"dcid:{_WATER_POPULATION}",
+            "measuredProperty": "dcs:count", "statType": "dcs:measuredValue",
+            "measurementDenominator": f"dcid:{_WATER_DENOMINATOR}",
+            "constraintProperties": f"dcid:{_WATER_PROPERTY}",
+            _WATER_PROPERTY: f"dcid:{_WATER_SOURCE}",
+        }),
+    ])
+
+
+def _place(place: dict, *, water: bool = False) -> str:
     place_id, version = place["id"], place["version"]
     if place_id == "pe":
-        _require(version in (_AREA_VERSION, "inei-2015-2024-national")
+        versions = ("inei-enapres-2024-national",) if water else (_AREA_VERSION, "inei-2015-2024-national")
+        _require(version in versions
                  and place.get("iso_alpha2") == "PE", "Unsupported national place definition.")
         return "country/PER"
     _require(version == _AREA_VERSION, f"Unsupported place version: {place_id}/{version}.")
@@ -163,24 +237,26 @@ def export_datacommons(
     dataset: Dataset, dest: str | Path, *, indicator_id: str,
     series: str, referential: str,
 ) -> Path:
-    """Write one selected INEI poverty series to a new local import directory.
+    """Write one selected INEI series to a new local import directory.
 
     ``referential`` must explicitly be ``"exclude"`` or ``"include"``. Quality
     fields, original rows and omission reasons always remain in quality.json;
     Data Commons charts do not automatically display those fields. Null rows
     are omitted from numeric CSVs, never converted to zero. No network calls.
 
-    Supports reviewed total poverty and national-only extreme poverty, with
-    data years 2022–2024. Refuses an existing destination. Returns the new
+    Supports reviewed total poverty, national extreme poverty and national
+    public-water-network access for 2022–2024. Refuses an existing destination. Returns the new
     directory, for the pinned official JSON-LD preprocessor, not legacy SQLite.
     """
     if not isinstance(dataset, Dataset):
         raise TypeError("dataset must be loaded with load_dataset().")
     _require(referential in ("exclude", "include"), "Choose referential='exclude' or 'include'.")
     _require(isinstance(series, str) and bool(series.strip()), "Choose one explicit series ID.")
-    _require(dataset.id == "inei-monetary-poverty-2015-2024"
-             and indicator_id in ("poverty_rate", "extreme_poverty_rate"),
-             "Only the reviewed INEI 2015–2024 poverty dataset/indicator is supported.")
+    water = indicator_id == "public_water_network_population_rate"
+    _require((dataset.id == "inei-monetary-poverty-2015-2024"
+              and indicator_id in ("poverty_rate", "extreme_poverty_rate"))
+             or (dataset.id == "inei-basic-services-2024" and water),
+             "Only the reviewed INEI poverty or public-water-network dataset/indicator is supported.")
     _require(isinstance(dataset.sha256, str) and re.fullmatch(r"[0-9a-f]{64}", dataset.sha256) is not None,
              "Dataset must have a valid original byte checksum.")
     result = dataset.get(indicator_id, series=series)
@@ -188,15 +264,18 @@ def export_datacommons(
     indicator = provenance["indicators"][0]
     expected = describe(indicator_id)
     _require(all(indicator.get(k) == expected[k] for k in ("definition", "unit", "population", "frequency")),
-             "Indicator semantics differ from the reviewed INEI monetary-poverty definition.")
+             "Indicator semantics differ from the reviewed INEI definition.")
     rows = result.rows()
     _require(all(2022 <= row["year"] <= 2024 for row in rows), "Only reviewed years 2022–2024 are supported.")
     extreme = indicator_id == "extreme_poverty_rate"
     if extreme:
         _require(all(place["id"] == "pe" for place in provenance["places"]),
                  "Only national extreme-poverty observations have a reviewed mapping.")
-    variable = _EXTREME_VARIABLE if extreme else STATISTICAL_VARIABLE
-    mapping = {place["id"]: _place(place) for place in provenance["places"]}
+    if water:
+        _require(all(place["id"] == "pe" for place in provenance["places"]),
+                 "Only national public-water-network observations have a reviewed mapping.")
+    variable = _WATER_VARIABLE if water else (_EXTREME_VARIABLE if extreme else STATISTICAL_VARIABLE)
+    mapping = {place["id"]: _place(place, water=water) for place in provenance["places"]}
     _require(len(set(mapping.values())) == len(mapping), "Different places map to the same Data Commons entity.")
     method_id = _id("method", provenance["series"][0])
     sources = {s["id"]: s for s in provenance["sources"]}
@@ -241,8 +320,8 @@ def export_datacommons(
                   "is unknown; observed does not establish adequate precision. Preserve this file.",
     }
     metadata = _metadata(provenance, mapping, method_id, sources, prov_ids)
-    if extreme:
-        schema = _extreme_schema(indicator)
+    if extreme or water:
+        schema = _water_schema(indicator) if water else _extreme_schema(indicator)
         metadata += schema
         quality["custom_statistical_variable"] = {
             "dcid": variable, "indicator_definition": indicator, "schema_mcf": schema,

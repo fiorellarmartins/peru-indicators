@@ -38,6 +38,28 @@ _NINE_PROVINCES = {
     "1508": "Q1433001", "1509": "Q1422624", "1510": "Q1422601",
 }
 _LIMA_PROVINCIAS = "peru_indicators/place/LimaProvincias_2015_2024"
+# These profiles describe reviewed editions, not a naming convention to infer.
+# Geography/version gates remain independent even when boundaries coincide.
+_EDITION_PROFILES = {
+    "inei-monetary-poverty-2015-2024": {
+        "indicators": ("poverty_rate", "extreme_poverty_rate"), "years": range(2022, 2025),
+        "national_versions": (_AREA_VERSION, "inei-2015-2024-national"),
+        "regional_version": _AREA_VERSION, "lima_entity": _LIMA_PROVINCIAS,
+        "lima_label": "Lima (nueve provincias, INEI 2015–2024)",
+    },
+    "inei-monetary-poverty-2016-2025": {
+        "indicators": ("poverty_rate", "extreme_poverty_rate"), "years": range(2016, 2026),
+        "national_versions": ("inei-poverty-2016-2025-reporting-areas",),
+        "regional_version": "inei-poverty-2016-2025-reporting-areas",
+        "lima_entity": "peru_indicators/place/LimaProvincias_2016_2025",
+        "lima_label": "Lima (nueve provincias, INEI 2016–2025)",
+    },
+    "inei-basic-services-2024": {
+        "indicators": ("public_water_network_population_rate",), "years": range(2022, 2025),
+        "national_versions": ("inei-enapres-2024-national",),
+        "regional_version": None, "lima_entity": None, "lima_label": None,
+    },
+}
 # Reviewed against the public Data Commons graph on 2026-12-10. Deliberately
 # omit 15: the report separates Lima Province and the other nine provinces.
 _DEPARTMENTS = {
@@ -169,14 +191,13 @@ def _water_schema(indicator: dict) -> str:
     ])
 
 
-def _place(place: dict, *, water: bool = False) -> str:
+def _place(place: dict, profile: dict) -> str:
     place_id, version = place["id"], place["version"]
     if place_id == "pe":
-        versions = ("inei-enapres-2024-national",) if water else (_AREA_VERSION, "inei-2015-2024-national")
-        _require(version in versions
+        _require(version in profile["national_versions"]
                  and place.get("iso_alpha2") == "PE", "Unsupported national place definition.")
         return "country/PER"
-    _require(version == _AREA_VERSION, f"Unsupported place version: {place_id}/{version}.")
+    _require(version == profile["regional_version"], f"Unsupported place version: {place_id}/{version}.")
     if place_id in _DEPARTMENTS:
         _require(place.get("ubigeo_department") == place_id,
                  f"Place {place_id} must identify its complete UBIGEO department.")
@@ -191,11 +212,11 @@ def _place(place: dict, *, water: bool = False) -> str:
                  and all(isinstance(p, dict) and isinstance(p.get("ubigeo"), str) for p in members)
                  and {p["ubigeo"] for p in members} == set(_NINE_PROVINCES),
                  "Lima provincias requires exactly provinces 1502 through 1510.")
-        return _LIMA_PROVINCIAS
+        return profile["lima_entity"]
     raise ValueError(f"No reviewed Data Commons mapping for place {place_id!r}.")
 
 
-def _metadata(provenance: dict, mapping: dict, method_id: str, sources: dict, prov_ids: dict) -> str:
+def _metadata(provenance: dict, mapping: dict, method_id: str, sources: dict, prov_ids: dict, profile: dict) -> str:
     series = provenance["series"][0]
     text = _node(method_id, {
         "typeOf": "dcs:MeasurementMethodEnum",
@@ -216,13 +237,13 @@ def _metadata(provenance: dict, mapping: dict, method_id: str, sources: dict, pr
                                     f"Dataset SHA-256: {provenance['sha256']}. "
                                     "See quality.json for uncertainty, qualification and exclusions."),
         })
-    if _LIMA_PROVINCIAS in mapping.values():
+    if profile["lima_entity"] in mapping.values():
         text += _node("peru_indicators/componentProvince", {
             "typeOf": "schema:Property", "name": _literal("Component province"),
             "domainIncludes": "schema:Place", "rangeIncludes": "schema:Place",
         })
-        text += _node(_LIMA_PROVINCIAS, {
-            "typeOf": "schema:Place", "name": _literal("Lima (nueve provincias, INEI 2015–2024)"),
+        text += _node(profile["lima_entity"], {
+            "typeOf": "schema:Place", "name": _literal(profile["lima_label"]),
             "containedInPlace": "dcid:country/PER",
             "description": _literal("INEI reporting area: Barranca, Cajatambo, Canta, Cañete, "
                                     "Huaral, Huarochirí, Huaura, Oyón and Yauyos. "
@@ -245,7 +266,8 @@ def export_datacommons(
     are omitted from numeric CSVs, never converted to zero. No network calls.
 
     Supports reviewed total poverty, national extreme poverty and national
-    public-water-network access for 2022–2024. Refuses an existing destination. Returns the new
+    public-water-network access within explicit edition profiles. Refuses an existing
+    destination. Returns the new
     directory, for the pinned official JSON-LD preprocessor, not legacy SQLite.
     """
     if not isinstance(dataset, Dataset):
@@ -253,10 +275,9 @@ def export_datacommons(
     _require(referential in ("exclude", "include"), "Choose referential='exclude' or 'include'.")
     _require(isinstance(series, str) and bool(series.strip()), "Choose one explicit series ID.")
     water = indicator_id == "public_water_network_population_rate"
-    _require((dataset.id == "inei-monetary-poverty-2015-2024"
-              and indicator_id in ("poverty_rate", "extreme_poverty_rate"))
-             or (dataset.id == "inei-basic-services-2024" and water),
-             "Only the reviewed INEI poverty or public-water-network dataset/indicator is supported.")
+    profile = _EDITION_PROFILES.get(dataset.id)
+    _require(profile is not None and indicator_id in profile["indicators"],
+             "Only the reviewed INEI dataset/indicator edition profiles are supported.")
     _require(isinstance(dataset.sha256, str) and re.fullmatch(r"[0-9a-f]{64}", dataset.sha256) is not None,
              "Dataset must have a valid original byte checksum.")
     result = dataset.get(indicator_id, series=series)
@@ -266,7 +287,8 @@ def export_datacommons(
     _require(all(indicator.get(k) == expected[k] for k in ("definition", "unit", "population", "frequency")),
              "Indicator semantics differ from the reviewed INEI definition.")
     rows = result.rows()
-    _require(all(2022 <= row["year"] <= 2024 for row in rows), "Only reviewed years 2022–2024 are supported.")
+    _require(all(row["year"] in profile["years"] for row in rows),
+             f"Only reviewed years {profile['years'].start}–{profile['years'].stop - 1} are supported for this edition.")
     extreme = indicator_id == "extreme_poverty_rate"
     if extreme:
         _require(all(place["id"] == "pe" for place in provenance["places"]),
@@ -275,7 +297,7 @@ def export_datacommons(
         _require(all(place["id"] == "pe" for place in provenance["places"]),
                  "Only national public-water-network observations have a reviewed mapping.")
     variable = _WATER_VARIABLE if water else (_EXTREME_VARIABLE if extreme else STATISTICAL_VARIABLE)
-    mapping = {place["id"]: _place(place, water=water) for place in provenance["places"]}
+    mapping = {place["id"]: _place(place, profile) for place in provenance["places"]}
     _require(len(set(mapping.values())) == len(mapping), "Different places map to the same Data Commons entity.")
     method_id = _id("method", provenance["series"][0])
     sources = {s["id"]: s for s in provenance["sources"]}
@@ -319,7 +341,7 @@ def export_datacommons(
         "notice": "Quality metadata is not automatically shown by Data Commons. Missing precision "
                   "is unknown; observed does not establish adequate precision. Preserve this file.",
     }
-    metadata = _metadata(provenance, mapping, method_id, sources, prov_ids)
+    metadata = _metadata(provenance, mapping, method_id, sources, prov_ids, profile)
     if extreme or water:
         schema = _water_schema(indicator) if water else _extreme_schema(indicator)
         metadata += schema

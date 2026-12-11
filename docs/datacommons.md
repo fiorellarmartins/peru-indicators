@@ -1,8 +1,20 @@
 # Export to the Data Commons preprocessor
 
 The exporter supports the reviewed INEI monetary-poverty and ENAPRES
-public-water-network datasets, with observations for 2022–2024. It writes local
+public-water-network datasets through explicit edition profiles. It writes local
 files; it does not publish data, contact Data Commons, or start a website.
+
+| Dataset edition | Reviewed years | Indicators |
+|---|---|---|
+| `inei-monetary-poverty-2015-2024` | 2022–2024 | Total poverty in national/reporting areas; extreme poverty national only |
+| `inei-monetary-poverty-2016-2025` | 2016–2025 | Total poverty in the same reviewed national/reporting areas; extreme poverty national only |
+| `inei-basic-services-2024` | 2022–2024 | Public-water-network coverage, national only |
+
+Unknown dataset IDs, years or place versions fail. A similar dataset name or an
+unchanged indicator label does not opt another edition into the exporter. Adding
+a reviewed edition means adding an explicit profile, with its allowed indicators,
+years, place versions and reporting-area identity. New service indicators need
+their own semantic review and are not enabled by the poverty profile.
 
 `poverty_rate` supports the reviewed national and departmental/reporting areas.
 `extreme_poverty_rate` supports national observations only and defines a separate
@@ -41,6 +53,21 @@ water_dir = export_datacommons(
     referential="exclude",
 )
 ```
+
+To export the reviewed 2016–2025 poverty edition, load that edition's local
+snapshot explicitly. Inspect its series IDs instead of assuming the ID of an
+older edition:
+
+```python
+newer = load_dataset("inei-monetary-poverty-2016-2025.json")
+print(newer.series)
+# Pass the selected ID from newer.series as the required series= argument.
+```
+
+The two editions remain separate snapshots. Overlapping point estimates do not
+transfer uncertainty from one publication to another: the new table supplies
+2025 precision, while the older extract supplies 2024 precision. Each export
+preserves the selected snapshot's rows and quality metadata.
 
 Every call requires one exact series and a choice for referential estimates:
 
@@ -114,7 +141,13 @@ areas to existing graph IDs. Lima Metropolitana maps to Lima Province
 `wikidataId/Q579240` (43 districts, excluding Callao). It does not infer membership
 from the graph's incomplete district list. Lima's other nine provinces have a
 separate project-defined entity with explicit province membership; neither area
-maps to the complete Lima Department. Unknown place IDs, changed place versions,
+maps to the complete Lima Department. The reviewed 2016–2025 publication keeps
+the same nine-province membership (Cuadro III.1, page 232, footnote 2), but uses
+`peru_indicators/place/LimaProvincias_2016_2025` and a matching edition label. The
+older `LimaProvincias_2015_2024` identity and export bytes remain unchanged. These
+edition-specific identities do not assert a change in the geographic boundary
+or automatically merge the two snapshots. Their place versions cannot be swapped.
+Unknown place IDs, changed place versions,
 different indicator definitions and unreviewed years fail explicitly.
 Extreme-poverty exports reject regional observations until their mapping and
 source coverage have been reviewed separately. Each indicator is checked against

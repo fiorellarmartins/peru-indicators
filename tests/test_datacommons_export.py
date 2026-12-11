@@ -418,3 +418,113 @@ def test_water_requires_one_series_and_keeps_calculations_separate(tmp_path, wat
     with pytest.raises(ValueError, match="explicit series"):
         export_water(tmp_path, water_document, series="", name="invalid")
     assert not (tmp_path / "invalid").exists()
+
+
+@pytest.fixture
+def edition_2025(document):
+    document["id"] = "inei-monetary-poverty-2016-2025"
+    version = "inei-poverty-2016-2025-reporting-areas"
+    document["places"][0]["version"] = version
+    original = document["observations"]
+    document["observations"] = [
+        {**original[2 if year == 2025 else 1 if year == 2020 else 0],
+         "year": year, "place_version": version}
+        for year in range(2016, 2026)
+    ]
+    return document
+
+
+@pytest.mark.parametrize("indicator", ["poverty_rate", "extreme_poverty_rate"])
+@pytest.mark.parametrize("policy,count", [("include", 9), ("exclude", 8)])
+def test_reviewed_2025_edition_preserves_decade_and_precision(tmp_path, edition_2025, indicator, policy, count):
+    edition_2025["indicators"] = [describe(indicator)]
+    edition_2025["series"][0]["indicator_id"] = indicator
+    for row in edition_2025["observations"]:
+        row["indicator_id"] = indicator
+    output = export_datacommons(load(tmp_path, edition_2025), tmp_path / "export",
+                                indicator_id=indicator, series="published", referential=policy)
+    rows = csv_rows(output / "observations-1.csv")
+    assert len(rows) == count and rows[0]["date"] == "2016" and rows[0]["value"] == "0"
+    assert rows[-1]["date"] == ("2025" if policy == "include" else "2024")
+    quality = json.loads((output / "quality.json").read_text())
+    assert quality["observations"] == edition_2025["observations"]
+    assert quality["observations"][-1]["cv_percent"] == 20
+    assert quality["counts"]["omitted_by_reason"] == (
+        {"suppressed": 1} if policy == "include" else {"suppressed": 1, "referential_excluded": 1})
+    assert quality["provenance"]["dataset_id"] == "inei-monetary-poverty-2016-2025"
+
+
+def test_2025_lima_identity_retains_exact_members_without_old_vintage(tmp_path, edition_2025):
+    version = "inei-poverty-2016-2025-reporting-areas"
+    add_place(edition_2025, {"id": "07", "label": "Callao", "version": version, "ubigeo_department": "07"})
+    add_place(edition_2025, {"id": "inei:lima-metropolitana", "label": "Lima Metropolitana", "version": version,
+                           "equivalent_ubigeo_province": "1501"})
+    add_place(edition_2025, {"id": "inei:lima-provincias", "label": "Lima provincias", "version": version,
+                           "component_provinces": [{"ubigeo": f"15{i:02}"} for i in range(2, 11)]})
+    output = export(tmp_path, edition_2025, referential="include")
+    quality = json.loads((output / "quality.json").read_text())
+    assert quality["place_mapping"] == {
+        "07": "wikidataId/Q2071352", "inei:lima-metropolitana": "wikidataId/Q579240",
+        "inei:lima-provincias": "peru_indicators/place/LimaProvincias_2016_2025", "pe": "country/PER"}
+    mcf = (output / "metadata.mcf").read_text()
+    assert "Lima (nueve provincias, INEI 2016–2025)" in mcf and "2015_2024" not in mcf
+    members = next(line for line in mcf.splitlines() if line.startswith("peru_indicators/componentProvince:"))
+    assert members.count("dcid:wikidataId/") == 9
+    assert "Q1422596" in members and "Q1422601" in members
+
+
+@pytest.mark.parametrize("change,message", [
+    (lambda d: d["observations"][0].update(year=2015), "years"),
+    (lambda d: d["observations"][-1].update(year=2026), "years"),
+    (lambda d: d.update(id="inei-monetary-poverty-2017-2026"), "reviewed"),
+    (lambda d: d.update(id="inei-basic-services-2024"), "reviewed"),
+    (lambda d: add_place(d, {"id": "07", "label": "Callao", "version": "inei-poverty-2015-2024-reporting-areas",
+                            "ubigeo_department": "07"}), "place version"),
+    (lambda d: add_place(d, {"id": "07", "label": "Callao", "version": "unreviewed", "ubigeo_department": "07"}), "place version"),
+    (lambda d: add_place(d, {"id": "15", "label": "Lima", "version": "inei-poverty-2016-2025-reporting-areas"}), "No reviewed"),
+])
+def test_2025_profile_rejects_unreviewed_editions_years_and_places(tmp_path, edition_2025, change, message):
+    change(edition_2025)
+    with pytest.raises(ValueError, match=message):
+        export(tmp_path, edition_2025, referential="include")
+    assert not (tmp_path / "export").exists()
+
+
+@pytest.mark.parametrize("dataset_id,version", [
+    ("inei-monetary-poverty-2016-2025", "inei-2015-2024-national"),
+    ("inei-monetary-poverty-2016-2025", "inei-poverty-2015-2024-reporting-areas"),
+    ("inei-monetary-poverty-2016-2025", "inei-enapres-2024-national"),
+    ("inei-monetary-poverty-2015-2024", "inei-poverty-2016-2025-reporting-areas"),
+])
+def test_profiles_do_not_accept_another_editions_national_place(tmp_path, document, dataset_id, version):
+    document["id"] = dataset_id
+    document["places"][0]["version"] = version
+    for row in document["observations"]:
+        row["place_version"] = version
+    with pytest.raises(ValueError, match="national place"):
+        export(tmp_path, document, referential="include")
+    assert not (tmp_path / "export").exists()
+
+
+@pytest.mark.parametrize("indicator,policy,expected", [
+    ("poverty_rate", "include", "67674f2446e9c166a9331999a4ceec52853a03c82b7cf41becb102cd907416dc"),
+    ("poverty_rate", "exclude", "6bfb29f38d6f40f664b8f3ea6b4af5a0ec25e635a432485233bea478d9bbcda9"),
+    ("extreme_poverty_rate", "include", "195881fd17d2587d9b6beba8aeb9ce8590f3e292719f772f1d9d7038e543a8a4"),
+    ("extreme_poverty_rate", "exclude", "807a3d59e6e2dfc20f062247c1e4dcdc7c013c880038eecedcbe507ddd147613"),
+    ("public_water_network_population_rate", "include", "a78d3f5bdbd57e57787807307708565125b4731bc0a726e1e38dd953e4332b56"),
+    ("public_water_network_population_rate", "exclude", "f30fc0c785c2a2588f83e85f699ebf086056b61002b26c87be4b6cdf544c0e49"),
+])
+def test_existing_synthetic_exports_remain_byte_identical(tmp_path, request, indicator, policy, expected):
+    # Digests captured from the pre-profile exporter, covering every output file.
+    import hashlib
+    fixture = {"poverty_rate": "document", "extreme_poverty_rate": "extreme_document",
+               "public_water_network_population_rate": "water_document"}[indicator]
+    document = request.getfixturevalue(fixture)
+    if indicator == "poverty_rate":
+        add_place(document, {"id": "inei:lima-provincias", "label": "Lima provincias",
+                             "version": "inei-poverty-2015-2024-reporting-areas",
+                             "component_provinces": [{"ubigeo": f"15{i:02}"} for i in range(2, 11)]})
+    output = export_datacommons(load(tmp_path, document), tmp_path / "export", indicator_id=indicator,
+                                series="published", referential=policy)
+    payload = b"".join(path.name.encode() + b"\0" + path.read_bytes() + b"\0" for path in sorted(output.iterdir()))
+    assert hashlib.sha256(payload).hexdigest() == expected

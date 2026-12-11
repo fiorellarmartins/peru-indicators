@@ -3,6 +3,28 @@ import pytest
 import peru_indicators as pe
 
 
+@pytest.mark.parametrize("query", ["desnutrición crónica", "child stunting", "talla para la edad", "WHO 2006 stunting", "under5_stunting_who_rate"])
+def test_child_stunting_discovery_preserves_age_standard_and_eligibility(query):
+    assert [item["id"] for item in pe.search(query)] == ["under5_stunting_who_rate"]
+    definition = pe.describe("under5_stunting_who_rate")
+    assert definition["unit"] == "percent"
+    assert definition["frequency"] == "annual"
+    assert definition["population"] == "persons"
+    assert "0–59 months" in definition["definition"]["en"]
+    assert "WHO 2006" in definition["definition"]["en"]
+    assert "below minus two standard deviations" in definition["definition"]["en"]
+    assert "complete birth dates and both height and weight" in definition["definition"]["en"]
+    assert "previous night" in definition["notes"]["en"]
+    assert "no a todos los habitantes" in definition["notes"]["es"]
+    assert definition["sources"][0]["document_url"].endswith("#page=239")
+    assert not {"values", "years", "places"} & definition.keys()
+
+
+@pytest.mark.parametrize("query", ["wasting", "anemia", "underweight", "severe stunting", "NCHS stunting"])
+def test_stunting_discovery_does_not_claim_other_nutritional_measures(query):
+    assert pe.search(query) == []
+
+
 @pytest.mark.parametrize("query", ["población proyectada", "projected population", "population projection", "midyear population", "projected_population_count"])
 def test_projected_population_has_an_explicit_count_and_reference_date(query):
     assert [item["id"] for item in pe.search(query)] == ["projected_population_count"]

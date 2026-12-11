@@ -124,10 +124,11 @@ timestamps. Validation compares graph content, not byte equality of entire
 output directories. It also does not authenticate an importer run: keep the
 original export, report, shards and command/environment evidence together.
 
-The pinned importer can alter text containing escaped quotation marks in MCF
-string literals. A synthetic integration check demonstrated this limitation.
-The checker reports the changed property as a failure; it does not normalize
-away lost text. Review such failures before treating the output as validated.
+The exporter rejects MCF string literals that the pinned importer cannot
+preserve, including quotes, backslashes, control characters, edge whitespace
+and initial reference prefixes. Quality-only notes remain unrestricted. The
+checker also detects altered properties in existing exports; it does not
+normalize away lost text. Interior Unicode separators remain literal text.
 
 Run synthetic tests without installing the importer:
 

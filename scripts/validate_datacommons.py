@@ -70,7 +70,9 @@ def reference(value: str) -> str:
 def parse_mcf(text: str) -> dict:
     """Parse only the emitter's nodes, JSON string literals and reference lists."""
     nodes, current = {}, None
-    for line in text.splitlines():
+    # The emitter uses LF delimiters. Unicode separators inside quoted literals
+    # are ordinary text, not additional MCF statements.
+    for line in text.split("\n"):
         if not line.strip():
             continue
         require(": " in line, "Unsupported MCF line.")

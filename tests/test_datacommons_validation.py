@@ -19,7 +19,7 @@ def write(path, value):
     path.write_text(json.dumps(value), encoding="utf-8")
 
 
-def fixture(tmp_path, policy="include", custom=False):
+def fixture(tmp_path, policy="include", custom=False, method="Invented method"):
     indicator = "extreme_poverty_rate" if custom else "poverty_rate"
     document = {
         "schema_version": 1, "id": "inei-monetary-poverty-2015-2024", "release": "synthetic",
@@ -29,7 +29,7 @@ def fixture(tmp_path, policy="include", custom=False):
                      "url": "https://example.invalid/source", "locator": "Synthetic only", "sha256": "a" * 64,
                      "attribution": "Not real statistics"}],
         "series": [{"id": "synthetic", "indicator_id": indicator, "source_ids": ["invented"],
-                    "kind": "published", "method": 'Invented "quoted" method', "comparability_group": "synthetic"}],
+                    "kind": "published", "method": method, "comparability_group": "synthetic"}],
         "observations": [
             {"indicator_id": indicator, "series_id": "synthetic", "place_id": "pe",
              "place_version": "inei-2015-2024-national", "year": year, "value": value,
@@ -95,6 +95,15 @@ def test_valid_roundtrip_is_offline_and_preserves_inputs(tmp_path, monkeypatch, 
     result = validate_export(export, output)
     assert result["verified_observations"] == count
     assert all(path.read_bytes() == value for path, value in before.items())
+
+
+@pytest.mark.parametrize("separator", ["\u0085", "\u2028", "\u2029"])
+def test_interior_unicode_separators_remain_literal_text(tmp_path, separator):
+    text = f"Invented{separator}method"
+    parsed = parse_mcf(f'Node: dcid:synthetic\ntypeOf: schema:Thing\nname: "{text}"\n')
+    assert parsed["dcid:synthetic"]["dcid:name"] == text
+    export, output = fixture(tmp_path, method=text)
+    assert validate_export(export, output)["verified_observations"] == 2
 
 
 @pytest.mark.parametrize("field,value", [

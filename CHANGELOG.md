@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 — 2026-12-11
+
+- Add `projected_population_count`: published June 30 population projections,
+  separate from census enumeration and census totals adjusted for omission.
+- Add a reproducible 2018–2026 population snapshot with 234 observations for Peru,
+  24 departments and Callao. Preserve the source's preliminary/referential
+  qualification, direct integer counts and exact annual reference dates.
+- Add a checksum-pinned department-area resource for new recipes, distinguishing
+  full Lima from the poverty publication's two Lima reporting areas.
+- Add optional spreadsheet-reading dependencies for source builders. The query
+  package retains zero runtime dependencies and the existing download/query API.
+
+Population Data Commons export remains unsupported pending its own mapping
+review. Historical definitions, recipes, data assets and exports remain unchanged.
+
 ## 0.6.0 — 2026-12-11
 
 - Add frozen shared recipe support for verified source snapshots, PDF extraction,

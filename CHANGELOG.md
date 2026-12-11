@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 — 2026-12-10
+
+- Export the national public-water-network series with a project-specific Data
+  Commons definition that preserves ENAPRES's usual-household-resident denominator.
+  Keep main-source coverage distinct from safe drinking water and household rates.
+- Add a public offline checker and complete instructions for reproducing the
+  pinned official preprocessor validation, including metadata and custom schema.
+- Reject MCF text that the pinned importer cannot preserve before writing an
+  export, with an explicit compatibility error.
+- Verify downloaded coverage from the already validated dataset snapshot,
+  preventing a concurrent file change from substituting coverage metadata.
+
+All three reviewed indicators can now be exported. Existing dataset releases,
+recipe outputs and poverty export bytes remain unchanged. The package still has
+no runtime dependencies; central Data Commons ingestion and the public explorer
+are separate work.
+
 ## 0.4.0 — 2026-12-10
 
 - Add the bilingual `public_water_network_population_rate` definition with an

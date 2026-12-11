@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "source_url": "https://cdn.www.gob.pe/uploads/document/file/8261096/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx?v=1768402069",
+  "source_sha256": "9436df29b883fd4a9db3705040a6668ff4efe7047c2643249b6b6bedd90d5c8b",
+  "source_sheet": "POB. PROYECTADA 2018-2026",
+  "reuse_note": "Frozen metadata-only crosswalk reviewed against this source edition. Future recipes must verify their own source boundaries and assign an edition-specific place version; matching codes alone do not establish cross-vintage geographic equivalence.",
+  "places": [
+    {
+      "id": "pe",
+      "source_ubigeo": "000000",
+      "source_row_label": "PERÚ",
+      "source_row": 7,
+      "source_code_cell": "A7",
+      "source_label_cell": "B7",
+      "kind": "country",
+      "iso_alpha2": "PE",
+      "label": "Perú",
+      "definition": {
+        "es": "Ámbito nacional del Perú, identificado por el código 000000 en la fuente revisada.",
+        "en": "National Peru area identified by code 000000 in the reviewed source."
+      }
+    },
+    {
+      "id": "01",
+      "source_ubigeo": "010000",
+      "source_row_label": "AMAZONAS",
+      "source_row": 8,
+      "source_code_cell": "A8",
+      "source_label_cell": "B8",
+      "kind": "department",
+      "ubigeo_department": "01",
+      "label": "Amazonas",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "02",
+      "source_ubigeo": "020000",
+      "source_row_label": "ÁNCASH",
+      "source_row": 100,
+      "source_code_cell": "A100",
+      "source_label_cell": "B100",
+      "kind": "department",
+      "ubigeo_department": "02",
+      "label": "Áncash",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "03",
+      "source_ubigeo": "030000",
+      "source_row_label": "APURÍMAC",
+      "source_row": 287,
+      "source_code_cell": "A287",
+      "source_label_cell": "B287",
+      "kind": "department",
+      "ubigeo_department": "03",
+      "label": "Apurímac",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "04",
+      "source_ubigeo": "040000",
+      "source_row_label": "AREQUIPA",
+      "source_row": 380,
+      "source_code_cell": "A380",
+      "source_label_cell": "B380",
+      "kind": "department",
+      "ubigeo_department": "04",
+      "label": "Arequipa",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "05",
+      "source_ubigeo": "050000",
+      "source_row_label": "AYACUCHO",
+      "source_row": 498,
+      "source_code_cell": "A498",
+      "source_label_cell": "B498",
+      "kind": "department",
+      "ubigeo_department": "05",
+      "label": "Ayacucho",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "06",
+      "source_ubigeo": "060000",
+      "source_row_label": "CAJAMARCA",
+      "source_row": 634,
+      "source_code_cell": "A634",
+      "source_label_cell": "B634",
+      "kind": "department",
+      "ubigeo_department": "06",
+      "label": "Cajamarca",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "07",
+      "source_ubigeo": "070000",
+      "source_row_label": "CALLAO",
+      "source_row": 775,
+      "source_code_cell": "A775",
+      "source_label_cell": "B775",
+      "kind": "constitutional_province",
+      "ubigeo_department": "07",
+      "label": "Provincia Constitucional del Callao",
+      "definition": {
+        "es": "Provincia Constitucional del Callao, ámbito administrativo completo equivalente al nivel departamental, identificado por 070000; separado de Lima.",
+        "en": "Constitutional Province of Callao, the complete administrative area at department-equivalent level identified by 070000; separate from Lima."
+      }
+    },
+    {
+      "id": "08",
+      "source_ubigeo": "080000",
+      "source_row_label": "CUSCO",
+      "source_row": 784,
+      "source_code_cell": "A784",
+      "source_label_cell": "B784",
+      "kind": "department",
+      "ubigeo_department": "08",
+      "label": "Cusco",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "09",
+      "source_ubigeo": "090000",
+      "source_row_label": "HUANCAVELICA",
+      "source_row": 914,
+      "source_code_cell": "A914",
+      "source_label_cell": "B914",
+      "kind": "department",
+      "ubigeo_department": "09",
+      "label": "Huancavelica",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "10",
+      "source_ubigeo": "100000",
+      "source_row_label": "HUÁNUCO",
+      "source_row": 1024,
+      "source_code_cell": "A1024",
+      "source_label_cell": "B1024",
+      "kind": "department",
+      "ubigeo_department": "10",
+      "label": "Huánuco",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "11",
+      "source_ubigeo": "110000",
+      "source_row_label": "ICA",
+      "source_row": 1120,
+      "source_code_cell": "A1120",
+      "source_label_cell": "B1120",
+      "kind": "department",
+      "ubigeo_department": "11",
+      "label": "Ica",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "12",
+      "source_ubigeo": "120000",
+      "source_row_label": "JUNÍN",
+      "source_row": 1169,
+      "source_code_cell": "A1169",
+      "source_label_cell": "B1169",
+      "kind": "department",
+      "ubigeo_department": "12",
+      "label": "Junín",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "13",
+      "source_ubigeo": "130000",
+      "source_row_label": "LA LIBERTAD",
+      "source_row": 1303,
+      "source_code_cell": "A1303",
+      "source_label_cell": "B1303",
+      "kind": "department",
+      "ubigeo_department": "13",
+      "label": "La Libertad",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "14",
+      "source_ubigeo": "140000",
+      "source_row_label": "LAMBAYEQUE",
+      "source_row": 1400,
+      "source_code_cell": "A1400",
+      "source_label_cell": "B1400",
+      "kind": "department",
+      "ubigeo_department": "14",
+      "label": "Lambayeque",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "15",
+      "source_ubigeo": "150000",
+      "source_row_label": "LIMA ",
+      "source_row": 1442,
+      "source_code_cell": "A1442",
+      "source_label_cell": "B1442",
+      "kind": "department",
+      "ubigeo_department": "15",
+      "label": "Lima",
+      "definition": {
+        "es": "Departamento completo de Lima: sus diez provincias, incluida la provincia de Lima identificada como Lima Metropolitana en la fuente, más Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón y Yauyos. Excluye al Callao.",
+        "en": "Complete Lima department: its ten provinces, including Lima province identified as Lima Metropolitana in the source, plus Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón and Yauyos. Excludes Callao."
+      },
+      "component_provinces": [
+        {
+          "ubigeo": "1501",
+          "label": "Lima",
+          "source_ubigeo": "150100",
+          "source_row": 1443,
+          "source_row_label": "LIMA METROPOLITANA"
+        },
+        {
+          "ubigeo": "1502",
+          "label": "Barranca",
+          "source_ubigeo": "150200",
+          "source_row": 1487,
+          "source_row_label": "BARRANCA"
+        },
+        {
+          "ubigeo": "1503",
+          "label": "Cajatambo",
+          "source_ubigeo": "150300",
+          "source_row": 1493,
+          "source_row_label": "CAJATAMBO"
+        },
+        {
+          "ubigeo": "1504",
+          "label": "Canta",
+          "source_ubigeo": "150400",
+          "source_row": 1499,
+          "source_row_label": "CANTA"
+        },
+        {
+          "ubigeo": "1505",
+          "label": "Cañete",
+          "source_ubigeo": "150500",
+          "source_row": 1507,
+          "source_row_label": "CAÑETE"
+        },
+        {
+          "ubigeo": "1506",
+          "label": "Huaral",
+          "source_ubigeo": "150600",
+          "source_row": 1524,
+          "source_row_label": "HUARAL"
+        },
+        {
+          "ubigeo": "1507",
+          "label": "Huarochirí",
+          "source_ubigeo": "150700",
+          "source_row": 1537,
+          "source_row_label": "HUAROCHIRI"
+        },
+        {
+          "ubigeo": "1508",
+          "label": "Huaura",
+          "source_ubigeo": "150800",
+          "source_row": 1570,
+          "source_row_label": "HUAURA"
+        },
+        {
+          "ubigeo": "1509",
+          "label": "Oyón",
+          "source_ubigeo": "150900",
+          "source_row": 1583,
+          "source_row_label": "OYON"
+        },
+        {
+          "ubigeo": "1510",
+          "label": "Yauyos",
+          "source_ubigeo": "151000",
+          "source_row": 1590,
+          "source_row_label": "YAUYOS"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "source_ubigeo": "160000",
+      "source_row_label": "LORETO",
+      "source_row": 1624,
+      "source_code_cell": "A1624",
+      "source_label_cell": "B1624",
+      "kind": "department",
+      "ubigeo_department": "16",
+      "label": "Loreto",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "17",
+      "source_ubigeo": "170000",
+      "source_row_label": "MADRE DE DIOS",
+      "source_row": 1687,
+      "source_code_cell": "A1687",
+      "source_label_cell": "B1687",
+      "kind": "department",
+      "ubigeo_department": "17",
+      "label": "Madre de Dios",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "18",
+      "source_ubigeo": "180000",
+      "source_row_label": "MOQUEGUA",
+      "source_row": 1702,
+      "source_code_cell": "A1702",
+      "source_label_cell": "B1702",
+      "kind": "department",
+      "ubigeo_department": "18",
+      "label": "Moquegua",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "19",
+      "source_ubigeo": "190000",
+      "source_row_label": "PASCO",
+      "source_row": 1727,
+      "source_code_cell": "A1727",
+      "source_label_cell": "B1727",
+      "kind": "department",
+      "ubigeo_department": "19",
+      "label": "Pasco",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "20",
+      "source_ubigeo": "200000",
+      "source_row_label": "PIURA",
+      "source_row": 1760,
+      "source_code_cell": "A1760",
+      "source_label_cell": "B1760",
+      "kind": "department",
+      "ubigeo_department": "20",
+      "label": "Piura",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "21",
+      "source_ubigeo": "210000",
+      "source_row_label": "PUNO",
+      "source_row": 1834,
+      "source_code_cell": "A1834",
+      "source_label_cell": "B1834",
+      "kind": "department",
+      "ubigeo_department": "21",
+      "label": "Puno",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "22",
+      "source_ubigeo": "220000",
+      "source_row_label": "SAN MARTÍN",
+      "source_row": 1958,
+      "source_code_cell": "A1958",
+      "source_label_cell": "B1958",
+      "kind": "department",
+      "ubigeo_department": "22",
+      "label": "San Martín",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "23",
+      "source_ubigeo": "230000",
+      "source_row_label": "TACNA",
+      "source_row": 2047,
+      "source_code_cell": "A2047",
+      "source_label_cell": "B2047",
+      "kind": "department",
+      "ubigeo_department": "23",
+      "label": "Tacna",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "24",
+      "source_ubigeo": "240000",
+      "source_row_label": "TUMBES",
+      "source_row": 2080,
+      "source_code_cell": "A2080",
+      "source_label_cell": "B2080",
+      "kind": "department",
+      "ubigeo_department": "24",
+      "label": "Tumbes",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    },
+    {
+      "id": "25",
+      "source_ubigeo": "250000",
+      "source_row_label": "UCAYALI",
+      "source_row": 2097,
+      "source_code_cell": "A2097",
+      "source_label_cell": "B2097",
+      "kind": "department",
+      "ubigeo_department": "25",
+      "label": "Ucayali",
+      "definition": {
+        "es": "Departamento completo identificado por su código UBIGEO y nombre en la fuente revisada.",
+        "en": "Complete department identified by its UBIGEO code and name in the reviewed source."
+      }
+    }
+  ]
+}

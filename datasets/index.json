@@ -282,6 +282,30 @@
       "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.3/inei-population-projections-2018-2026.json",
       "sha256": "f6f2ca25d231b502f1a18824c3204d2a01c7941c2cf0aec1510039a9b61d68cc",
       "size_bytes": 251587
+    },
+    {
+      "id": "inei-child-health-2025",
+      "release": "2026.12.11.4",
+      "title": "Peru: national under-five stunting, WHO 2006, 2021-2025",
+      "description": "Five published national percentages from the ENDES 2025 main edition; eligible de-facto children aged 0-59 months, WHO 2006 height-for-age below minus two standard deviations. Published precision for 2022-2025; 2021 uncertainty unknown.",
+      "source_edition": "ENDES 2025 main report and complementary tables, June 2026",
+      "indicators": [
+        "under5_stunting_who_rate"
+      ],
+      "places": [
+        "pe"
+      ],
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "format": "peru-indicators-json-v1",
+      "url": "https://github.com/fiorellarmartins/peru-indicators/releases/download/data%2F2026.12.11.4/inei-child-health-2025.json",
+      "sha256": "e677e138483886bcbfb8165c344368f51d4bcc805d2768ecc37ec9b3b11e925c",
+      "size_bytes": 17192
     }
   ]
 }

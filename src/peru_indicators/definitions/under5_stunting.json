@@ -1,0 +1,38 @@
+[
+  {
+    "id": "under5_stunting_who_rate",
+    "label": {"es": "Desnutrición crónica en menores de cinco años, patrón OMS 2006", "en": "Stunting among children under five, WHO 2006 standard"},
+    "definition": {
+      "es": "Porcentaje ponderado de niñas y niños de 0 a 59 meses elegibles de la población de hecho de ENDES, con fecha completa de nacimiento y mediciones de talla y peso, cuya talla para la edad está por debajo de menos dos desviaciones estándar del patrón de crecimiento OMS 2006, específico por edad y sexo.",
+      "en": "Weighted percentage of eligible ENDES de-facto children aged 0–59 months, with complete birth dates and both height and weight measurements, whose height-for-age is below minus two standard deviations of the age- and sex-specific WHO 2006 Child Growth Standards."
+    },
+    "unit": "percent",
+    "population": "persons",
+    "frequency": "annual",
+    "aliases": ["desnutrición crónica infantil", "retraso del crecimiento", "child stunting", "under five stunting", "height for age", "talla para la edad", "ENDES nutrición infantil", "WHO 2006 stunting", "OMS 2006 desnutrición crónica"],
+    "notes": {
+      "es": "La población de hecho comprende a quienes durmieron la noche anterior en el hogar entrevistado. Se mide longitud acostada en menores de dos años y talla de pie a partir de los dos años. El denominador corresponde a niñas y niños elegibles con las mediciones requeridas, no a todos los habitantes menores de cinco años ni al número de hogares. Incluye los casos por debajo de menos tres desviaciones estándar; no es solo desnutrición crónica severa. No equivale a desnutrición aguda, bajo peso para la edad ni anemia. Las estimaciones, precisión y cobertura pertenecen a cada edición publicada; no se calculan a partir de microdatos en este conjunto.",
+      "en": "The de-facto population comprises children who slept in the interviewed household the previous night. Recumbent length is measured below age two and standing height from age two. The denominator is eligible children with the required measurements, not all residents under five or a count of households. It includes children below minus three standard deviations; it is not severe stunting alone. It is distinct from wasting, underweight-for-age and anemia. Estimates, precision and coverage belong to each published edition; this dataset does not calculate estimates from microdata."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Perú: Encuesta Demográfica y de Salud Familiar - ENDES 2025, informe principal y cuadros complementarios",
+        "url": "https://www.gob.pe/es/institucion/inei/informes-publicaciones/8284085-peru-demographic-and-family-health-survey-endes-2025",
+        "document_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2089/libro.pdf#page=239",
+        "sha256": "ab41170fded4e93448c00313e5f15e8afcd8a7b055b00f44cab09ae1044665e0",
+        "locator": "June 2026 main report, physical page 239 (WHO 2006 standard); complementary workbook Cap. 10_2025.XLSX, sheet 10.18.1 Total row 9; sheet 10.18 A53 defines eligibility and measurement completeness.",
+        "archive_url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2089/informacion_complementaria.zip",
+        "archive_member": "Cuadros_Estadisticos/Cap. 10/Cap. 10_2025.XLSX",
+        "workbook_sha256": "bdc8d629c2fcbdd7215ad44e910153655f4a2dcd61e3ca0be8274b676b7890e8"
+      },
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "ENDES 2025: Indicadores de Resultados de los Programas Presupuestales (methodological support only)",
+        "url": "https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf",
+        "sha256": "d3c9220633b8e0b712f6f490ac2e7b58b0ee15fdb530c15bf81a63a75b3a867b",
+        "locator": "Physical pages 163–165 (printed 161–163): de-facto eligibility, HV103=1, length/height and WHO standard. This May 2026 preliminary report supplies methodological context only; its values are not substituted for the June 2026 main edition."
+      }
+    ]
+  }
+]

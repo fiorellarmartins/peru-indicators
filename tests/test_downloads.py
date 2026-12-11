@@ -285,3 +285,44 @@ def test_release_is_explicit_and_unknown_release_does_not_fetch_asset(tmp_path, 
         downloads.download_dataset("synthetic", release="absent", dest=tmp_path, catalog_url=CATALOG_URL)
     assert http[1] == [(CATALOG_URL, 30)]
     assert_no_files(tmp_path)
+
+
+def test_verification_uses_coverage_from_the_checksum_validated_snapshot(tmp_path, document, monkeypatch):
+    payload = encode(document)
+    path = tmp_path / "snapshot.json"
+    path.write_bytes(payload)
+    entry = catalog_for(payload)["datasets"][0]
+    entry["years"] = [2023]  # Deliberately disagrees with the checksum-bound 2024 data.
+    changed = deepcopy(document)
+    changed["observations"][0]["year"] = 2023
+    original_load = downloads.load_dataset
+
+    def concurrent_change_after_loading(candidate):
+        snapshot = original_load(candidate)
+        candidate.write_bytes(encode(changed))
+        return snapshot
+
+    monkeypatch.setattr(downloads, "load_dataset", concurrent_change_after_loading)
+    with pytest.raises(ValueError, match="years coverage differs"):
+        downloads._verify(path, entry)
+
+
+@pytest.mark.parametrize("status", ["missing", "suppressed"])
+def test_verified_coverage_includes_null_years_and_ignores_empty_series(tmp_path, http, document, status):
+    document["observations"].append({
+        **document["observations"][0], "year": 2023, "value": None,
+        "status": status, "note": "Invented unavailable observation",
+    })
+    document["indicators"].append({**deepcopy(document["indicators"][0]), "id": "unused-indicator"})
+    document["series"].append({
+        **document["series"][0], "id": "empty-series", "indicator_id": "unused-indicator",
+    })
+    document["places"].append({"id": "unused-place", "label": "Invented unused place", "version": "v1"})
+    payload, catalog = prepare(http, document)
+    catalog["datasets"][0]["years"] = [2023, 2024]
+    http[0][CATALOG_URL] = encode(catalog)
+    path = download(tmp_path)
+    assert path.read_bytes() == payload
+    assert downloads.load_dataset(path).coverage("example")["places"] == [
+        {"place_id": "A", "years_with_values": [2024], "years_without_values": [2023]},
+    ]

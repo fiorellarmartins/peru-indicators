@@ -3,6 +3,26 @@ import pytest
 import peru_indicators as pe
 
 
+@pytest.mark.parametrize("query", ["población proyectada", "projected population", "population projection", "midyear population", "projected_population_count"])
+def test_projected_population_has_an_explicit_count_and_reference_date(query):
+    assert [item["id"] for item in pe.search(query)] == ["projected_population_count"]
+    definition = pe.describe("projected_population_count")
+    assert definition["unit"] == "count"
+    assert definition["population"] == "persons"
+    assert definition["frequency"] == "annual"
+    assert "June 30" in definition["definition"]["en"]
+    assert "30 de junio" in definition["definition"]["es"]
+    assert "both sexes and all ages" in definition["definition"]["en"]
+    assert "preliminary and referential" in definition["notes"]["en"]
+    assert "not a coefficient-of-variation rule" in definition["notes"]["en"]
+    assert not {"values", "years", "places"} & definition.keys()
+
+
+@pytest.mark.parametrize("query", ["census population", "población censada", "annual average population"])
+def test_population_discovery_does_not_claim_census_or_average_counts(query):
+    assert pe.search(query) == []
+
+
 @pytest.mark.parametrize(
     "query", ["pobreza", "poverty", "POBRÉZA MONETARIA", "poverty_rate", "  poverty   monetary  "]
 )

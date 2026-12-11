@@ -35,6 +35,10 @@ including standpipes, and preserves published 2024 uncertainty.
 | Recipe | Rebuilds a snapshot from pinned source inputs. | Anyone can inspect how published values became observations. |
 | Export | Converts only measures with reviewed semantic mappings. | Similar labels do not establish equivalent statistical definitions. |
 
+See the [source inventory](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/sources.md)
+for implemented coverage, candidate source families and the requirements for
+turning a new source into a reproducible dataset.
+
 ## Install
 
 Requires Python 3.11 or newer. Install the current library release from PyPI:

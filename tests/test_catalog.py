@@ -22,11 +22,56 @@ def test_extreme_poverty_search_distinguishes_the_food_basket_measure(query):
 
 
 @pytest.mark.parametrize("query", [
-    "agua por red pública", "AGUA RED PÚBLICA", "public water network",
-    "public standpipe", "ENAPRES 594", "public_water_network_population_rate",
+    "ENAPRES 594", "public_water_network_population_rate",
 ])
 def test_water_search_distinguishes_population_network_access(query):
     assert [item["id"] for item in pe.search(query)] == ["public_water_network_population_rate"]
+
+
+@pytest.mark.parametrize("query", ["agua por red pública", "AGUA RED PÚBLICA", "public water network", "public standpipe"])
+def test_water_topic_search_preserves_distinct_denominators(query):
+    assert [item["id"] for item in pe.search(query)] == [
+        "public_water_network_household_rate", "public_water_network_population_rate"]
+
+
+@pytest.mark.parametrize("query,indicator", [
+    ("household water", "public_water_network_household_rate"),
+    ("sanitation", "sanitary_excreta_disposal_household_rate"),
+    ("saneamiento", "sanitary_excreta_disposal_household_rate"),
+    ("household sanitation", "sanitary_excreta_disposal_household_rate"),
+    ("public electricity", "public_electricity_network_dwelling_rate"),
+])
+def test_new_service_topics_resolve_to_exact_definitions(query, indicator):
+    assert [item["id"] for item in pe.search(query)] == [indicator]
+
+
+@pytest.mark.parametrize("indicator,population,page", [
+    ("public_water_network_household_rate", "households", 18),
+    ("sanitary_excreta_disposal_household_rate", "households", 21),
+    ("public_electricity_network_dwelling_rate", "dwellings", 22),
+])
+def test_new_services_have_explicit_bilingual_native_denominators(indicator, population, page):
+    definition = pe.describe(indicator)
+    assert definition["population"] == population
+    assert definition["unit"] == "percent"
+    assert definition["frequency"] == "annual"
+    assert all(definition[field][language] for field in ("label", "definition", "notes") for language in ("en", "es"))
+    assert population in definition["definition"]["en"]
+    assert definition["sources"][0]["document_url"].endswith(f"#page={page}")
+    assert not {"values", "years", "places"} & definition.keys()
+
+
+def test_new_services_do_not_overclaim_network_and_sanitation_quality():
+    water = pe.describe("public_water_network_household_rate")
+    sanitation = pe.describe("sanitary_excreta_disposal_household_rate")
+    electricity = pe.describe("public_electricity_network_dwelling_rate")
+    assert "treated or untreated" in water["notes"]["en"]
+    assert "public standpipe" in water["definition"]["en"]
+    assert "qualifying latrine" in sanitation["definition"]["en"]
+    assert "direct interviewer observation" in sanitation["definition"]["en"]
+    assert "sanitary fixture" in sanitation["notes"]["en"]
+    assert "installed connection" in electricity["definition"]["en"]
+    assert "continuous availability" in electricity["notes"]["en"]
 
 
 def test_water_definition_preserves_denominator_modes_and_limitations():
@@ -49,7 +94,7 @@ def test_water_definition_preserves_denominator_modes_and_limitations():
     assert not {"values", "years", "places"} & definition.keys()
 
 
-@pytest.mark.parametrize("query", ["agua potable", "safe drinking water", "continuous water", "household water"])
+@pytest.mark.parametrize("query", ["agua potable", "safe drinking water", "continuous water", "safely managed sanitation", "WHO sanitation"])
 def test_water_aliases_do_not_claim_a_different_measure(query):
     assert pe.search(query) == []
 

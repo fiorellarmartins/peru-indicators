@@ -1,0 +1,102 @@
+[
+  {
+    "id": "public_water_network_household_rate",
+    "label": {
+      "es": "Hogares con acceso a agua por red pública",
+      "en": "Households with public water network access"
+    },
+    "definition": {
+      "es": "Porcentaje de hogares que se abastecen de agua por red pública dentro de la vivienda, fuera de la vivienda pero dentro de la edificación, o pilón de uso público.",
+      "en": "Percentage of households supplied with water through a public network inside the dwelling, outside the dwelling but inside the building, or a public standpipe."
+    },
+    "unit": "percent",
+    "population": "households",
+    "frequency": "annual",
+    "aliases": [
+      "agua por red pública",
+      "public water network",
+      "public standpipe",
+      "household water"
+    ],
+    "notes": {
+      "es": "Incluye agua tratada o no tratada. No mide potabilidad, cloración ni continuidad. El denominador son hogares, no personas ni viviendas. Definición de la publicación anual ENAPRES 2025, julio de 2026. La cobertura y precisión corresponden a cada versión del conjunto de datos.",
+      "en": "Includes treated or untreated water. Does not measure drinking-water safety, chlorination or continuity. The denominator is households, not persons or dwellings. Definition from the annual ENAPRES 2025 publication, July 2026. Coverage and precision belong to each dataset version."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Encuesta Nacional de Programas Presupuestales 2025",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979",
+        "document_url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979#page=18",
+        "locator": "Printed/PDF page 18; survey population, page 119; annual publication, July 2026"
+      }
+    ]
+  },
+  {
+    "id": "sanitary_excreta_disposal_household_rate",
+    "label": {
+      "es": "Hogares con disposición sanitaria de excretas",
+      "en": "Households with sanitary excreta disposal"
+    },
+    "definition": {
+      "es": "Porcentaje de hogares con red pública de desagüe dentro de la vivienda o fuera de ella pero dentro de la edificación, o con una letrina apta para disponer excretas comprobada por observación directa del encuestador.",
+      "en": "Percentage of households with a public sewer connection inside the dwelling or outside it but inside the building, or a qualifying latrine for excreta disposal verified by direct interviewer observation."
+    },
+    "unit": "percent",
+    "population": "households",
+    "frequency": "annual",
+    "aliases": [
+      "disposición sanitaria de excretas",
+      "sanitary excreta disposal",
+      "sewer or qualifying latrine",
+      "sanitation",
+      "saneamiento",
+      "household sanitation"
+    ],
+    "notes": {
+      "es": "La letrina cuenta con caseta para privacidad, losa que cubre el hoyo y aparato sanitario; puede ser con o sin arrastre hidráulico. No equivale a conexión exclusiva a alcantarillado ni afirma tratamiento de aguas residuales o saneamiento gestionado sin riesgos según OMS. En 2020 y 2021 hubo interrupciones de recolección documentadas. Definición de la publicación anual ENAPRES 2025, julio de 2026. La cobertura y precisión corresponden a cada versión del conjunto de datos.",
+      "en": "A qualifying latrine has an enclosure for privacy, a slab covering the pit and a sanitary fixture; it may have hydraulic flushing or not. This is not sewer-only access and does not establish wastewater treatment or WHO safely managed sanitation. Collection interruptions are documented for 2020 and 2021. Definition from the annual ENAPRES 2025 publication, July 2026. Coverage and precision belong to each dataset version."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Encuesta Nacional de Programas Presupuestales 2025",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979",
+        "document_url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979#page=21",
+        "locator": "Printed/PDF page 21; survey population, page 119; annual publication, July 2026"
+      }
+    ]
+  },
+  {
+    "id": "public_electricity_network_dwelling_rate",
+    "label": {
+      "es": "Viviendas con acceso a energía eléctrica mediante red pública",
+      "en": "Dwellings with public electricity network access"
+    },
+    "definition": {
+      "es": "Porcentaje de viviendas particulares que tienen instalada la conexión al servicio de energía eléctrica mediante red pública.",
+      "en": "Percentage of private dwellings with an installed connection to the public electricity network."
+    },
+    "unit": "percent",
+    "population": "dwellings",
+    "frequency": "annual",
+    "aliases": [
+      "electricidad por red pública",
+      "public electricity network",
+      "dwelling electricity"
+    ],
+    "notes": {
+      "es": "El acceso se define por la instalación del servicio. No mide consumo, disponibilidad continua, calidad, asequibilidad ni todas las fuentes de electricidad. El denominador son viviendas, no hogares ni personas. Definición de la publicación anual ENAPRES 2025, julio de 2026. La cobertura y precisión corresponden a cada versión del conjunto de datos.",
+      "en": "Access is defined by installation of the service. It does not measure consumption, continuous availability, quality, affordability or all electricity sources. The denominator is dwellings, not households or persons. Definition from the annual ENAPRES 2025 publication, July 2026. Coverage and precision belong to each dataset version."
+    },
+    "sources": [
+      {
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "title": "Encuesta Nacional de Programas Presupuestales 2025",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979",
+        "document_url": "https://cdn.www.gob.pe/uploads/document/file/10301941/8370672-encuesta-nacional-de-programas-presupuestales-2025.pdf?v=1783961979#page=22",
+        "locator": "Printed/PDF page 22; survey population, page 119; annual publication, July 2026"
+      }
+    ]
+  }
+]

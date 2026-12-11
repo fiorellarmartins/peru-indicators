@@ -9,7 +9,8 @@ The [dataset catalog](../datasets/index.json) is the authoritative list of
 published library snapshots. Each entry records its actual indicator, place and
 year coverage. Current snapshots contain selected monetary-poverty, extreme-
 poverty, public-water-network, sanitary-excreta-disposal and electricity-network
-observations, plus a preliminary population-projection subset, not all INEI statistics.
+observations, a preliminary population-projection subset and national child
+stunting estimates, not all INEI statistics.
 
 ## Source families
 
@@ -17,7 +18,7 @@ observations, plus a preliminary population-projection subset, not all INEI stat
 |---|---|---|
 | [ENAHO and poverty publications](https://www.gob.pe/institucion/inei/informes-publicaciones/8088591-peru-evolucion-de-la-pobreza-monetaria-2016-2025) | Poverty, household expenditure and income, education, insurance, housing and connectivity | Survey population, weights, monetary basis, precision and comparable editions. Poverty has implemented subsets. |
 | [ENAPRES](https://www.gob.pe/institucion/inei/informes-publicaciones/8370672-encuesta-nacional-de-programas-presupuestales-2025) | Water, sanitation, electricity and public-program results | Whether each denominator is people, households or dwellings; exact service definition and reporting period. Population water, household water/sanitation and dwelling electricity have implemented subsets. |
-| [ENDES](https://www.gob.pe/es/institucion/inei/informes-publicaciones/8284085-peru-demographic-and-family-health-survey-endes-2025) | Nutrition, maternal and child health, fertility | Age/sex eligibility, sample domains and methodological breaks, including alternative anemia definitions. Candidate only. |
+| [ENDES](https://www.gob.pe/es/institucion/inei/informes-publicaciones/8284085-peru-demographic-and-family-health-survey-endes-2025) | Nutrition, maternal and child health, fertility | Age/sex eligibility, sample domains and methodological breaks, including alternative anemia definitions. National under-five stunting (WHO 2006), 2021–2025, is implemented; other measures remain candidates. |
 | [EPEN](https://www.inei.gob.pe/media/difusion/apps/files/basic-html/page8.html) | Employment, unemployment, participation and earnings | City versus department boundaries, annual versus quarterly or rolling periods, survey methods. Candidate only. |
 | [Population projections](https://www.gob.pe/es/institucion/inei/informes-publicaciones/6894980-peru-projected-total-population-as-of-june-30-of-each-year-according-department-province-and-district-2018-2026) | Population by reference date and administrative area | Estimation/projection method, revision vintage, preliminary status and boundaries. June 30 projections for national and department-level areas, 2018–2026, are implemented; census counts remain separate. |
 | [Population and housing censuses](https://www.inei.gob.pe/estadisticas/censos/) | Population, households, housing and local services | Available tabulations, census population, geographic edition and publication status. Candidate only. |

@@ -17,6 +17,8 @@ years, place versions and reporting-area identity. New service indicators need
 their own semantic review and are not enabled by the poverty profile.
 Population projections also remain unsupported: their count units, June 30
 reference dates and full-Lima geography need a separate reviewed mapping.
+Child-health estimates likewise require a separate review of their age eligibility,
+anthropometric standard and survey denominator.
 
 `poverty_rate` supports the reviewed national and departmental/reporting areas.
 `extreme_poverty_rate` supports national observations only and defines a separate

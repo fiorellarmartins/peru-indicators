@@ -29,6 +29,11 @@ adds 234 published June 30 counts for 2018–2026: Peru, 24 departments and Call
 It preserves the source edition's preliminary/referential qualification. These
 are projections, separate from census counts; full Lima and Callao stay distinct.
 
+The [child-health snapshot](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.11.4)
+adds five national estimates of under-five stunting for 2021–2025, using the WHO
+2006 growth standard. Published uncertainty is retained for 2022–2025; the
+selected table supplies no numeric precision for 2021.
+
 ## How the pieces fit
 
 | Part | What it does | Why it is separate |
@@ -49,13 +54,13 @@ turning a new source into a reproducible dataset.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.7.0
+python -m pip install peru-indicators==0.8.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.7.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.8.0).
 
 ### Install from source
 
@@ -174,6 +179,21 @@ an alias for the poverty dataset's Lima subsets. Values count persons on June 30
 they are not percentages or annual averages. All selected values retain the
 source's preliminary/referential qualification, which is unrelated to the poverty
 survey's CV threshold. See [population definitions and geography](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/population.md).
+
+Child health follows the same workflow:
+
+```python
+health_path = pe.download_dataset(
+    "inei-child-health-2025", release="2026.12.11.4", dest="data"
+)
+health = pe.load_dataset(health_path)
+print(health.get("under5_stunting_who_rate", places=["pe"]).rows())
+print(health.coverage("under5_stunting_who_rate"))
+```
+
+This is a survey percentage of eligible children aged 0–59 months, not a count
+of all children. See [child-health definitions and precision](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/child-health.md)
+for the measurement criteria and interpretation of the source's quality fields.
 
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected
@@ -320,7 +340,7 @@ export_datacommons(
 ```
 
 The newer household-water, household-sanitation and dwelling-electricity
-indicators and population projections are queryable locally but do not yet have
+indicators, population projections and child-health estimates are queryable locally but do not yet have
 reviewed Data Commons mappings; exporting them fails explicitly.
 
 The [reproducible validation guide](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/datacommons-validation.md)

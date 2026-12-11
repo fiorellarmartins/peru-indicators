@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — 2026-12-11
+
+- Add `under5_stunting_who_rate`, with the WHO 2006 growth standard and ENDES
+  age, residence and measurement eligibility explicit.
+- Add five national annual estimates for 2021–2025 from the ENDES 2025 main
+  publication annex, preserving displayed precision and 2022–2025 uncertainty.
+- Reuse the frozen recipe helper and optional spreadsheet builder without adding
+  runtime dependencies or changing the query/download API.
+
+Child-health Data Commons export remains unsupported pending a separate mapping
+review. Historical recipes, data assets and reviewed exports remain unchanged.
+
 ## 0.7.0 — 2026-12-11
 
 - Add `projected_population_count`: published June 30 population projections,

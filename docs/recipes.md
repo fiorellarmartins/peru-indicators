@@ -133,3 +133,19 @@ Callao. It contains no population values. A new recipe must review its own
 boundaries, preserve source locators and assign its own place version. Reuse
 keeps code consistent without declaring two source editions interchangeable.
 Full Lima is distinct from the poverty publication's two reporting subsets.
+
+## Subgroup measures and displayed spreadsheet precision
+
+The [child-health recipe](../recipes/CHILD_HEALTH_2025.md) keeps the dictionary's
+population category as `persons` and describes exact age, residence and measurement
+eligibility in the definition. A shared category does not make denominators
+interchangeable: eligible ENDES children and projected residents cannot be joined
+into an estimator without a separate methodological review.
+
+For a spreadsheet, verify each selected cell's number format as well as its type.
+Copy its displayed precision consistently for estimates and uncertainty, retain
+direct integer sample counts, and check source flags against unrounded values
+before rounding. A CV just above a quality threshold must not become unflagged
+because its displayed value rounds down. Preserve an ambiguous statistical column
+under its original source label rather than assigning it a stronger meaning.
+Record exact cells and keep unavailable precision absent.

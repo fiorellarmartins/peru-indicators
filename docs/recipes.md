@@ -111,3 +111,25 @@ publish a new immutable bundle. A genuinely different layout gets its own parser
 it does not need a change to the query API or to historical recipes. The growing
 collection of reviewed examples should reduce the work for the next source
 without hiding the decisions that give each number its meaning.
+
+
+## Spreadsheet sources and geographic reuse
+
+The [population recipe](../recipes/POPULATION_2026.md) reads a local workbook with
+an optional, pinned spreadsheet reader. Install builder tools explicitly with
+`python -m pip install '.[recipes]'` from a checkout. They are not query-package
+runtime dependencies, and downloading an already published JSON snapshot does
+not require them.
+
+Verify the workbook bytes before opening their in-memory snapshot. Read typed
+cells with formulas visible, reject unexpected formulas or cell types, and check
+headers, source qualifications, exact geographic codes and source-specific totals.
+Record the reader version with the other generation inputs. Never replace a
+published national cell with a computed sum; use the sum as a consistency check.
+
+The frozen [department-area resource](../recipes/geographies/inei_department_areas_v1.json)
+provides source-reviewed names and native codes for Peru, 24 departments and
+Callao. It contains no population values. A new recipe must review its own
+boundaries, preserve source locators and assign its own place version. Reuse
+keeps code consistent without declaring two source editions interchangeable.
+Full Lima is distinct from the poverty publication's two reporting subsets.

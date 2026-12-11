@@ -107,7 +107,7 @@ The newer poverty release `2026.12.11.1` uses the same three export calls with
 its separately loaded file. Its counts are 270 (include), 267 (exclude), and 10
 (national extreme poverty), covering 2016–2025. Its Lima reporting-area node
 has a separate edition identity. The three new household/dwelling services
-indicators do not yet have reviewed Data Commons mappings.
+indicators and the population projections do not yet have reviewed Data Commons mappings.
 
 For another supported export, use its directory basename for `--imports` and
 pass that directory to `--export-dir`. The custom schema check reads the emitted
@@ -166,6 +166,7 @@ manual archive from releases built by the public recipes:
 | `2026.12.10.4` | `recipes.inei_water_2024`: three national public-water-network observations. |
 | `2026.12.11.1` | `recipes.inei_poverty_2025`: 270 total-poverty and ten national extreme-poverty observations. |
 | `2026.12.11.2` | `recipes.inei_services_2025`: 33 national household-water, household-sanitation and dwelling-electricity observations; no Data Commons mappings yet. |
+| `2026.12.11.3` | `recipes.inei_population_2026`: 234 June 30 population projections for 2018–2026, national and department level; no Data Commons mapping yet. See [population reproduction](../recipes/POPULATION_2026.md) for the optional spreadsheet builder. |
 
 From this repository checkout, with Poppler's `pdftotext` installed, pass the
 explicit local source PDFs and three new output directories outside the checkout:

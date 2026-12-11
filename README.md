@@ -24,6 +24,11 @@ The [2024 population-water snapshot](https://github.com/fiorellarmartins/peru-in
 still supplies three national person-based observations for 2022–2024. Household,
 dwelling and person percentages answer different questions and have separate IDs.
 
+The [population projection snapshot](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.11.3)
+adds 234 published June 30 counts for 2018–2026: Peru, 24 departments and Callao.
+It preserves the source edition's preliminary/referential qualification. These
+are projections, separate from census counts; full Lima and Callao stay distinct.
+
 ## How the pieces fit
 
 | Part | What it does | Why it is separate |
@@ -44,13 +49,13 @@ turning a new source into a reproducible dataset.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.6.0
+python -m pip install peru-indicators==0.7.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.6.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.7.0).
 
 ### Install from source
 
@@ -153,6 +158,23 @@ electricity definition measures dwelling connections. These tables provide no
 numeric precision, which remains unknown. Collection-interruption notes are
 preserved in the dataset.
 
+Population uses the same explicit download and local query workflow:
+
+```python
+population_path = pe.download_dataset(
+    "inei-population-projections-2018-2026", release="2026.12.11.3", dest="data"
+)
+population = pe.load_dataset(population_path)
+print(population.get("projected_population_count", places=["pe", "15", "07"], years=[2025]).rows())
+print(population.places)
+```
+
+Here `"15"` means the whole Lima department and `"07"` means Callao. Neither is
+an alias for the poverty dataset's Lima subsets. Values count persons on June 30;
+they are not percentages or annual averages. All selected values retain the
+source's preliminary/referential qualification, which is unrelated to the poverty
+survey's CV threshold. See [population definitions and geography](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/population.md).
+
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected
 definitions, places and sources. Returned metadata and rows are independent
@@ -225,8 +247,10 @@ for verified input snapshots and validated output bundles. Their source-specific
 parsers retain exact definitions, column checks and quality rules. The
 [2016–2025 poverty recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/POVERTY_2025.md)
 and [2025 services recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/SERVICES_2025.md)
-reuse these tools and pin their dependencies. Historical recipes below remain
-unchanged.
+reuse these tools and pin their dependencies. The
+[population recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/POPULATION_2026.md)
+reads a verified spreadsheet snapshot with an optional builder dependency and
+reuses a reviewed geography resource. Historical recipes below remain unchanged.
 
 The [offline source recipe](https://github.com/fiorellarmartins/peru-indicators/blob/main/recipes/README.md) builds historical release `2026.12.10.2`: 81 observations from an
 explicit local copy of the checksum-pinned 2015–2024 INEI report. It preserves source
@@ -296,8 +320,8 @@ export_datacommons(
 ```
 
 The newer household-water, household-sanitation and dwelling-electricity
-indicators are queryable locally but do not yet have reviewed Data Commons
-mappings; exporting them fails explicitly.
+indicators and population projections are queryable locally but do not yet have
+reviewed Data Commons mappings; exporting them fails explicitly.
 
 The [reproducible validation guide](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/datacommons-validation.md)
 provides the pinned importer setup and an offline checker for observations,

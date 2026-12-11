@@ -41,6 +41,17 @@ for name, indicator, series, policy in [
     )
 ```
 
+For the separate water dataset release `2026.12.10.4`, create a fourth export:
+
+```python
+water = load_dataset("/absolute/path/to/water.json")
+export_datacommons(
+    water, "/absolute/path/to/new-dc-validation/input/water",
+    indicator_id="public_water_network_population_rate",
+    series="inei-enapres-published-water-network", referential="exclude",
+)
+```
+
 All destinations must be new. Keep `quality.json` with every export: it preserves
 confidence intervals, CVs, notes, source records and excluded observations that
 ordinary Data Commons charts do not automatically display.
@@ -73,7 +84,7 @@ no Data Commons account, cloud credentials or publication step.
 
 ```bash
 cd "$validation_dir/importer/simple"
-for name in poverty_include poverty_exclude extreme; do
+for name in poverty_include poverty_exclude extreme water; do
   test ! -e "$validation_dir/output-$name" || exit 1
   "$validation_dir/importer-env/bin/python" -m stats.main \
     --input_dir="$validation_dir/input" \
@@ -89,7 +100,7 @@ done
 The checker exits nonzero with a specific error on disagreement. A successful
 run prints a small JSON report with verified counts and dataset/quality hashes.
 For release `2026.12.10.3`, the three observation counts are respectively 81, 78
-and 3. The count changes reflect the explicit referential policy and indicator
+and 3. The separate water release produces three observations. The count changes reflect the explicit referential policy and indicator
 coverage. They are not hardcoded into the checker.
 
 For another supported export, use its directory basename for `--imports` and

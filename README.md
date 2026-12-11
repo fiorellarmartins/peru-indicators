@@ -19,6 +19,11 @@ areas, published 2024 uncertainty, and referential flags. Extreme poverty has
 national coverage only. This is a subset of that report, not a claim to the latest
 INEI series. Earlier dataset releases remain available unchanged.
 
+The separate [water preview](https://github.com/fiorellarmartins/peru-indicators/releases/tag/data/2026.12.10.4)
+contains three national annual observations for 2022–2024 from ENAPRES 2024.
+It measures people whose household’s main water source is a public network,
+including standpipes, and preserves published 2024 uncertainty.
+
 ## How the pieces fit
 
 | Part | What it does | Why it is separate |
@@ -35,13 +40,13 @@ INEI series. Earlier dataset releases remain available unchanged.
 Requires Python 3.11 or newer. Install the current library release from PyPI:
 
 ```bash
-python -m pip install peru-indicators==0.3.0
+python -m pip install peru-indicators==0.4.0
 ```
 
 The wheel contains the dictionary and library, with zero runtime dependencies.
 Download a selected dataset separately as shown below. The identical wheel and
 source archive, with SHA-256 checksums, are also available in the
-[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.3.0).
+[GitHub release](https://github.com/fiorellarmartins/peru-indicators/releases/tag/v0.4.0).
 
 ### Install from source
 
@@ -109,6 +114,21 @@ release. The source provides a 2024 95% confidence interval of 5.0–6.0% and CV
 4.5%; earlier precision is unknown. These observations have their own source
 locator and `inei-published-extreme-poverty` series. Departmental extreme-poverty
 group intervals are not individual point estimates and are not included.
+
+Basic services use a separate topic/source-edition dataset with the same API:
+
+```python
+water_path = pe.download_dataset(
+    "inei-basic-services-2024", release="2026.12.10.4", dest="data"
+)
+water = pe.load_dataset(water_path)
+print(water.coverage("public_water_network_population_rate"))
+print(water.get("public_water_network_population_rate", places=["pe"]).rows())
+```
+
+The definition measures people, not households, and does not establish water
+safety or continuous service. The source edition and limitations are explained
+in [basic services](https://github.com/fiorellarmartins/peru-indicators/blob/main/docs/basic-services.md).
 
 Inspect `dataset.metadata` for the source edition, release status, and generation
 checksums. Query provenance preserves this information alongside the selected

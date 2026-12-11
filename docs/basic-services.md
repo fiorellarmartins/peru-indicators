@@ -34,8 +34,19 @@ rolling-year estimates are separate series and are not substituted here.
 
 ## Reproduce and inspect
 
-Follow the [water recipe](../recipes/WATER_2024.md) to build a local snapshot from
-the checksum-pinned report. The library already supports its format:
+Download the separately published snapshot explicitly:
+
+```python
+import peru_indicators as pe
+
+path = pe.download_dataset(
+    "inei-basic-services-2024", release="2026.12.10.4", dest="data"
+)
+water = pe.load_dataset(path)
+```
+
+Alternatively, follow the [water recipe](../recipes/WATER_2024.md) to rebuild a
+local snapshot from the checksum-pinned report, then load the generated file:
 
 ```python
 import peru_indicators as pe

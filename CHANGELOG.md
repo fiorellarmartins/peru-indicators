@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+- Add the bilingual `public_water_network_population_rate` definition with an
+  explicit person denominator, main water-source categories and service limits.
+- Add an independent, checksum-pinned recipe for three national annual ENAPRES
+  observations (2022–2024), with published 2024 precision and source attribution.
+- Register the separate basic-services dataset release `2026.12.10.4`.
+- Explain the library components and dataset scope in public usage documentation.
+
+The existing download, load, query and coverage APIs support the new topic
+without changes. Water Data Commons export awaits separate semantic review.
+
+
 ## 0.3.0 — 2026-12-10
 
 - Add offline `Dataset.coverage()` to inspect exact places and years for one

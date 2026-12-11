@@ -145,11 +145,19 @@ def _verify(path: Path, entry: dict) -> None:
     _require(dataset.sha256 == entry["sha256"].lower(), "Dataset changed during validation.")
     _require(dataset.id == entry["id"] and dataset.release == entry["release"],
              "Dataset identity/release differs from its catalog entry.")
-    # The loader validates every row. Inspect only coverage here, without
-    # coupling this module to the Dataset object's private representation.
-    observations = _json(path.read_bytes())["observations"]
-    for key, field in (("indicators", "indicator_id"), ("places", "place_id"), ("years", "year")):
-        _require({row[field] for row in observations} == set(entry[key]),
+    # Coverage must describe the same snapshot whose schema and hash passed,
+    # even if a concurrent writer changes the original path afterward.
+    coverage = {key: set() for key in ("indicators", "places", "years")}
+    for series in dataset.series:
+        places = dataset.coverage(series["indicator_id"], series=series["id"])["places"]
+        if places:
+            coverage["indicators"].add(series["indicator_id"])
+        for place in places:
+            coverage["places"].add(place["place_id"])
+            coverage["years"].update(place["years_with_values"])
+            coverage["years"].update(place["years_without_values"])
+    for key in coverage:
+        _require(coverage[key] == set(entry[key]),
                  f"Dataset {key} coverage differs from its catalog entry.")
 
 

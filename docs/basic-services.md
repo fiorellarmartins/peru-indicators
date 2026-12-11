@@ -65,6 +65,17 @@ coverage and queries work offline.
 
 ## Data Commons scope
 
-The current Data Commons exporter supports the reviewed poverty measures only.
-It rejects this water dataset. A mapping for water would need a separate review
-of its exact denominator and main-source definition before export is supported.
+The [Data Commons exporter](datacommons.md) supports this national series through
+a project-specific statistical variable. It preserves the usual-resident
+denominator and the three main-source categories, including untreated water.
+
+The export defines a scoped population class and denominator variable so the
+survey's household-residency eligibility is explicit. These are definitions,
+not invented population-count observations. The exported values remain the
+published percentages; confidence intervals, standard errors, CVs and sample
+counts stay in the accompanying quality file.
+
+This mapping does not equate public-network access with basic or safely managed
+drinking-water services, and it does not imply acceptance into the central Data
+Commons graph. Regional water exports remain unsupported until their coverage
+and geographic mapping are reviewed.

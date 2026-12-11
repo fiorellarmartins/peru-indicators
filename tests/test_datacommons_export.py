@@ -275,3 +275,116 @@ def test_extreme_without_numeric_values_fails_before_output(tmp_path, extreme_do
     with pytest.raises(ValueError, match="No numeric"):
         export_extreme(tmp_path, extreme_document, policy="exclude")
     assert not (tmp_path / "export").exists()
+
+
+WATER_VARIABLE = (
+    "peru_indicators/Count_ENAPRESUsualHouseholdResident_PublicWaterNetwork"
+    "_AsAFractionOf_Count_ENAPRESUsualHouseholdResident"
+)
+
+
+@pytest.fixture
+def water_document(document):
+    document["id"] = "inei-basic-services-2024"
+    document["indicators"] = [describe("public_water_network_population_rate")]
+    document["series"][0]["indicator_id"] = "public_water_network_population_rate"
+    document["places"][0]["version"] = "inei-enapres-2024-national"
+    for row in document["observations"]:
+        row["indicator_id"] = "public_water_network_population_rate"
+        row["place_version"] = "inei-enapres-2024-national"
+    document["observations"][-1].update(standard_error=2, standard_error_unit="percentage_points",
+                                        sample_size_unweighted=1234)
+    return document
+
+
+def export_water(tmp_path, document, *, policy="include", name="export", series="published"):
+    return export_datacommons(load(tmp_path, document), tmp_path / name,
+                             indicator_id="public_water_network_population_rate", series=series,
+                             referential=policy)
+
+
+@pytest.mark.parametrize("policy, values, omissions", [
+    ("include", ["0", "5"], {"suppressed": 1}),
+    ("exclude", ["0"], {"suppressed": 1, "referential_excluded": 1}),
+])
+def test_water_export_preserves_quality_and_defines_exact_denominator(tmp_path, water_document, monkeypatch,
+                                                                    policy, values, omissions):
+    monkeypatch.setattr(socket, "socket", lambda *a, **k: pytest.fail("network request"))
+    output = export_water(tmp_path, water_document, policy=policy)
+    rows = csv_rows(output / "observations-1.csv")
+    assert [r["value"] for r in rows] == values
+    assert {r["variable"] for r in rows} == {f"dcid:{WATER_VARIABLE}"}  # No invented denominator counts.
+    assert {r["unit"] for r in rows} == {"dcid:Percent"}
+    assert {r["entity"] for r in rows} == {"dcid:country/PER"}
+    quality = json.loads((output / "quality.json").read_text())
+    assert quality["observations"] == water_document["observations"]
+    assert quality["counts"]["omitted_by_reason"] == omissions
+    assert quality["provenance"]["sha256"] == load(tmp_path, water_document).sha256
+    custom = quality["custom_statistical_variable"]
+    assert custom["dcid"] == quality["statistical_variable"] == WATER_VARIABLE
+    assert custom["indicator_definition"] == describe("public_water_network_population_rate")
+    schema = custom["schema_mcf"]
+    nodes = {block.splitlines()[0][len("Node: dcid:"):]: block for block in schema.strip().split("\n\n")}
+    assert len(nodes) == 6
+    population = nodes["peru_indicators/ENAPRESUsualHouseholdResident"]
+    denominator = nodes["peru_indicators/Count_ENAPRESUsualHouseholdResident"]
+    assert "subClassOf: schema:Person" in population
+    assert "six months or more" in population and "not a household member" in population
+    assert "typeOf: dcs:StatisticalVariable" in denominator
+    for block in (denominator, nodes[WATER_VARIABLE]):
+        assert "populationType: dcid:peru_indicators/ENAPRESUsualHouseholdResident" in block
+        assert "measuredProperty: dcs:count" in block and "statType: dcs:measuredValue" in block
+    assert "measurementDenominator: dcid:peru_indicators/Count_ENAPRESUsualHouseholdResident" in nodes[WATER_VARIABLE]
+    assert "measurementDenominator: dcid:Count_Person" not in schema
+    assert "peru_indicators/enapresMainWaterSource: dcid:peru_indicators/PublicWaterNetwork" in nodes[WATER_VARIABLE]
+    source = nodes["peru_indicators/PublicWaterNetwork"]
+    assert "codes 1, 2 or 3" in source and "treated or untreated" in source and "public standpipe" in source
+    assert "does not establish water safety" in nodes[WATER_VARIABLE]
+    assert (output / "metadata.mcf").read_text().endswith(schema)
+    again = export_water(tmp_path, water_document, policy=policy, name="again")
+    assert {p.name: p.read_bytes() for p in output.iterdir()} == {p.name: p.read_bytes() for p in again.iterdir()}
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda d: d.update(id="inei-monetary-poverty-2015-2024"), "Only the reviewed"),
+    (lambda d: d["indicators"][0].update(population="households"), "semantics"),
+    (lambda d: d["indicators"][0]["definition"].update(en="Safely managed drinking water"), "semantics"),
+    (lambda d: d["indicators"][0]["definition"].update(en="Improved drinking water source within 30 minutes"), "semantics"),
+    (lambda d: d["indicators"][0]["definition"].update(es="Porcentaje de hogares con agua potable"), "semantics"),
+    (lambda d: d["observations"][0].update(year=2021), "years"),
+    (lambda d: d["places"][0].update(iso_alpha2="US"), "national"),
+    (lambda d: add_place(d, {"id": "07", "label": "Callao", "version": "inei-enapres-2024-national",
+                            "ubigeo_department": "07"}), "national public-water-network"),
+])
+def test_unreviewed_water_semantics_fail_before_output(tmp_path, water_document, change, message):
+    change(water_document)
+    with pytest.raises(ValueError, match=message):
+        export_water(tmp_path, water_document)
+    assert not (tmp_path / "export").exists()
+
+
+def test_water_rejects_poverty_place_version_before_output(tmp_path, water_document):
+    water_document["places"][0]["version"] = "inei-2015-2024-national"
+    for row in water_document["observations"]:
+        row["place_version"] = "inei-2015-2024-national"
+    with pytest.raises(ValueError, match="national place"):
+        export_water(tmp_path, water_document)
+    assert not (tmp_path / "export").exists()
+
+
+def test_water_requires_one_series_and_keeps_calculations_separate(tmp_path, water_document):
+    water_document["series"].append({**water_document["series"][0], "id": "calculated", "kind": "calculated",
+                                     "method": "A different synthetic estimation method"})
+    water_document["observations"].append({**water_document["observations"][0], "series_id": "calculated", "value": 99})
+    published = export_water(tmp_path, water_document)
+    calculated = export_water(tmp_path, water_document, series="calculated", name="calculated")
+    assert [r["value"] for r in csv_rows(published / "observations-1.csv")] == ["0", "5"]
+    assert [r["value"] for r in csv_rows(calculated / "observations-1.csv")] == ["99"]
+    pub = json.loads((published / "quality.json").read_text())
+    calc = json.loads((calculated / "quality.json").read_text())
+    assert pub["method_id"] != calc["method_id"]
+    assert pub["source_provenance_mapping"] != calc["source_provenance_mapping"]
+    assert {r["series_id"] for r in pub["observations"]} == {"published"}
+    with pytest.raises(ValueError, match="explicit series"):
+        export_water(tmp_path, water_document, series="", name="invalid")
+    assert not (tmp_path / "invalid").exists()
